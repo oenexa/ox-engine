@@ -1,0 +1,30 @@
+name: OX Engine Sovereign CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+
+      - name: Validate Code & Law 7
+        run: go run ./cmd/ox validate
+
+      - name: Security & Governance
+        run: go run ./cmd/ox security
+
+      - name: Zero-Mock Test Suite
+        run: go test -v ./...
+
+      - name: Deterministic Build
+        run: go build -v -o bin/ox ./cmd/ox

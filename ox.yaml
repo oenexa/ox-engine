@@ -1,38 +1,76 @@
 version: "1.0.0"
-name: ox-engine-pipeline
+name: ox-engine-master-pipeline
 pipeline:
   - id: validate
     name: Code Quality & Style Enforcement
+    stage: validate
     commands:
       - ox validate --strict
       - ox governance --law-7 --ceiling=384
 
   - id: security
     name: DevSecOps Vulnerability & Secret Audit
+    stage: security
     commands:
       - ox security --gitleaks --semgrep --trivy
+      - ox policy evaluate --opa=policies/banking.rego
 
   - id: test
     name: Zero-Mock Unit & Integration Suite
+    stage: test
+    parallel: true
+    matrix:
+      os: [linux, windows]
+      arch: [amd64, arm64]
     commands:
-      - ox test --all
+      - ox test --all --coverage --min=90.0
+
+  - id: performance
+    name: High-Throughput & Low-Latency Benchmark
+    stage: performance
+    commands:
+      - ox performance --target-p95=300ms --target-p99=1000ms
+
+  - id: compliance
+    name: Statutory & Banking Compliance Audit
+    stage: compliance
+    commands:
+      - ox compliance --iso27001 --soc2 --nist --gdpr
 
   - id: build
     name: Deterministic Production Compilation
+    stage: build
     commands:
-      - ox build --target=production
+      - ox build --target=production --deterministic
+
+  - id: package
+    name: Container Packaging & SBOM Generation
+    stage: package
+    commands:
+      - ox package --sbom --cosign-sign
 
   - id: deploy
     name: GitOps Environment Rollout
+    stage: deploy
+    retries: 2
+    rollback:
+      action: revert_last_healthy_image
+      trigger_on: failure
     commands:
-      - ox deploy --gitops --argocd
+      - ox deploy --gitops --argocd --health-probe
 
-  - id: audit
-    name: Governance & Legacy Elimination Audit
+  - id: verify
+    name: Synthetic Health & SLO Compliance Check
+    stage: verify
     commands:
-      - ox audit --four-eyes --zero-legacy
+      - ox verify --synthetic --slo=99.99
 
-  - id: evidence
+  - id: release
     name: Evidence Sealing & Traceability Matrix Sync
+    stage: release
+    approval:
+      required_roles: [security-architect, chief-architect]
+      minimum_count: 2
     commands:
-      - ox evidence --canonical-json --sha256
+      - ox evidence generate --canonical-json --sha256
+      - ox release seal --matrix-sync
