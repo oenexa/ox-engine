@@ -1,0 +1,6 @@
+* @oenexa/platform-team @oenexa/chief-architect
+/cmd/ @oenexa/devex-team
+/internal/governance/ @oenexa/governance-team
+/internal/security/ @oenexa/security-team
+/internal/evidence/ @oenexa/governance-team
+/proto/ @oenexa/platform-team

@@ -1,0 +1,68 @@
+syntax = "proto3";
+
+package ox.engine.v1;
+
+option go_package = "github.com/oenexa/ox-engine/pkg/proto/v1;oxv1";
+
+service OxEngineService {
+  rpc GetStatus (GetStatusRequest) returns (GetStatusResponse);
+  rpc RunPipeline (RunPipelineRequest) returns (RunPipelineResponse);
+  rpc ValidateGovernance (ValidateGovernanceRequest) returns (ValidateGovernanceResponse);
+  rpc SealEvidence (SealEvidenceRequest) returns (SealEvidenceResponse);
+}
+
+message GetStatusRequest {}
+
+message GetStatusResponse {
+  string version = 1;
+  string status = 2;
+  int32 managed_repos_count = 3;
+  int32 active_agents_count = 4;
+  bool governance_compliant = 5;
+  string timestamp = 6;
+}
+
+message RunPipelineRequest {
+  string repository = 1;
+  string target_branch = 2;
+  string commit_sha = 3;
+}
+
+message RunPipelineResponse {
+  string pipeline_id = 1;
+  string overall_status = 2;
+  int64 duration_ms = 3;
+  repeated string executed_gates = 4;
+}
+
+message ValidateGovernanceRequest {
+  string creator = 1;
+  string reviewer = 2;
+  string approver = 3;
+  repeated FileLineCount files = 4;
+}
+
+message FileLineCount {
+  string file_path = 1;
+  int32 line_count = 2;
+}
+
+message ValidateGovernanceResponse {
+  bool is_compliant = 1;
+  string status = 2;
+  repeated string violations = 3;
+}
+
+message SealEvidenceRequest {
+  string requirement_id = 1;
+  string test_id = 2;
+  string evidence_id = 3;
+  string payload_json = 4;
+}
+
+message SealEvidenceResponse {
+  string sha256_digest = 1;
+  string canonical_json = 2;
+  string matrix_entry = 3;
+  string status = 4;
+}

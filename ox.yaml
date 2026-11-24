@@ -1,0 +1,38 @@
+version: "1.0.0"
+name: ox-engine-pipeline
+pipeline:
+  - id: validate
+    name: Code Quality & Style Enforcement
+    commands:
+      - ox validate --strict
+      - ox governance --law-7 --ceiling=384
+
+  - id: security
+    name: DevSecOps Vulnerability & Secret Audit
+    commands:
+      - ox security --gitleaks --semgrep --trivy
+
+  - id: test
+    name: Zero-Mock Unit & Integration Suite
+    commands:
+      - ox test --all
+
+  - id: build
+    name: Deterministic Production Compilation
+    commands:
+      - ox build --target=production
+
+  - id: deploy
+    name: GitOps Environment Rollout
+    commands:
+      - ox deploy --gitops --argocd
+
+  - id: audit
+    name: Governance & Legacy Elimination Audit
+    commands:
+      - ox audit --four-eyes --zero-legacy
+
+  - id: evidence
+    name: Evidence Sealing & Traceability Matrix Sync
+    commands:
+      - ox evidence --canonical-json --sha256
