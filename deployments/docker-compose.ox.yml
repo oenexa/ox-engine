@@ -1,0 +1,98 @@
+services:
+  ox-api:
+    build:
+      context: /opt/oenexa/src
+      dockerfile: ox-api/Dockerfile
+    container_name: ox-api
+    restart: unless-stopped
+    environment:
+      APP_ENV: production
+      PORT: "8080"
+      DB_HOST: oenexa-pgbouncer
+      DB_PORT: "6432"
+      DB_NAME: ox_platform
+      REDIS_HOST: oenexa-redis
+      REDIS_PORT: "6379"
+    networks:
+      - oenexa-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ox-identity:
+    build:
+      context: /opt/oenexa/src
+      dockerfile: ox-identity/Dockerfile
+    container_name: ox-identity
+    restart: unless-stopped
+    environment:
+      OX_ENV: production
+      OX_HTTP_PORT: "8081"
+      OX_GRPC_PORT: "9091"
+      OX_REDIS_ADDR: oenexa-redis:6379
+    networks:
+      - oenexa-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8081/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ox-repository:
+    build:
+      context: /opt/oenexa/src
+      dockerfile: ox-repository/Dockerfile
+    container_name: ox-repository
+    restart: unless-stopped
+    environment:
+      OX_ENV: production
+      OX_HTTP_PORT: "8082"
+      OX_GRPC_PORT: "9092"
+      OX_REDIS_ADDR: oenexa-redis:6379
+    networks:
+      - oenexa-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8082/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ox-monitor:
+    build:
+      context: /opt/oenexa/src
+      dockerfile: ox-monitor/Dockerfile
+    container_name: ox-monitor
+    restart: unless-stopped
+    environment:
+      OX_ENV: production
+      OX_HTTP_PORT: "8083"
+      OX_GRPC_PORT: "9093"
+    networks:
+      - oenexa-net
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8083/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ox-ui:
+    build:
+      context: /opt/oenexa/src/ox-ui
+      dockerfile: Dockerfile
+    container_name: ox-ui
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOSTNAME: "0.0.0.0"
+      PORT: "3000"
+      NEXT_PUBLIC_OX_API_URL: https://ox-api.oenexa.com
+    networks:
+      - oenexa-net
+    depends_on:
+      - ox-api
+
+networks:
+  oenexa-net:
+    external: true
