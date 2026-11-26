@@ -1,0 +1,26 @@
+openapi: 3.1.0
+info:
+  title: OX Engine Kernel API
+  description: Canonical OpenAPI 3.1 contract for OX Engine platform foundation
+  version: 1.0.0
+servers:
+  - url: https://engine.oenexa.com/v1
+paths:
+  /healthz:
+    get:
+      summary: Engine Liveness Probe
+      responses:
+        '200':
+          description: Operational
+  /api/v1/domains:
+    get:
+      summary: List all 15 canonical OX platform domains
+      responses:
+        '200':
+          description: Domain catalog
+  /api/v1/workflows/run:
+    post:
+      summary: Execute canonical ox.yaml workflow DAG
+      responses:
+        '200':
+          description: PipelineResult
