@@ -30,7 +30,7 @@ func TestFourEyesGovernance(t *testing.T) {
 func TestLaw7LineCeiling(t *testing.T) {
 	guard := governance.NewGuard()
 	files := map[string]int{
-		"cmd/ox/main.go":                   129,
+		"cmd/ox/main.go":                   210,
 		"internal/core/types.go":            156,
 		"internal/governance/guard.go":      85,
 		"internal/workflow/engine.go":       185,
@@ -38,7 +38,7 @@ func TestLaw7LineCeiling(t *testing.T) {
 		"internal/compliance/matrix.go":     87,
 		"internal/telemetry/benchmark.go":   75,
 		"internal/evidence/collector.go":    103,
-		"testing/engine_test.go":            210,
+		"testing/engine_test.go":            240,
 	}
 
 	results := guard.ValidateLaw7(files)
@@ -204,5 +204,31 @@ func TestTelemetryPerformanceBenchmark(t *testing.T) {
 	}
 	if summary.Availability < 0.9995 {
 		t.Fatalf("availability below target: %f", summary.Availability)
+	}
+}
+
+func TestCanonicalStagesAndPipelineSpecs(t *testing.T) {
+	stages := core.CanonicalStages()
+	if len(stages) != 10 {
+		t.Fatalf("expected 10 canonical stages, got %d", len(stages))
+	}
+
+	expected := []core.PipelineStage{
+		core.StageValidate,
+		core.StageSecurity,
+		core.StageTest,
+		core.StagePerf,
+		core.StageCompliance,
+		core.StageBuild,
+		core.StagePackage,
+		core.StageDeploy,
+		core.StageVerify,
+		core.StageRelease,
+	}
+
+	for i, stage := range stages {
+		if stage != expected[i] {
+			t.Errorf("stage mismatch at index %d: expected %s, got %s", i, expected[i], stage)
+		}
 	}
 }
