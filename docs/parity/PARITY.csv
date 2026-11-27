@@ -45,11 +45,11 @@ OX-043,M5-PRs,Merge strategies (merge commit/squash/rebase) + Auto-merge + Merge
 OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),WORKING,P0,OX-006,TC-M7-01,ox-repository/internal/server/m5_collab_test.go
 OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,PARTIAL,P1,OX-044,TC-M7-02,ox-repository/internal/collab/pg_reviews_discussions.go
 OX-046,M7-Issues,Sub-issues/Dependencies + Search/Filters + Projects (Table/Board/Roadmap) + Discussions,WORKING,P2,OX-044,TC-M7-03,ox-repository/internal/server/m5_collab_test.go
-OX-047,M8-CICD,Real ox.yaml YAML parser & triggers (push/PR/tag/schedule/manual/API),MISSING,P0,OX-027,TC-M8-01,ox-workflow/internal/workflow/engine.go
-OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/labels,PARTIAL,P0,OX-006,TC-M8-02,ox-runner/pkg/runner/runner.go
-OX-049,M8-CICD,Isolated Docker/K8s sandboxes (CPU/Mem/Timeout/Net/Fork-secret isolation) & live masked logs,PARTIAL,P0,OX-048,TC-M8-03,ox-runner/pkg/runner/runner.go
-OX-050,M8-CICD,Wire all 8 stages to real tools (validate/Gitleaks/Semgrep/tests/build/SBOM+cosign/deploy/SLO/evidence),PARTIAL,P0,OX-049,TC-M8-04,ox-ui/app/pipelines/page.tsx
-OX-051,M8-CICD,Artifacts / Cache / Environments / Deployment approvals / Encrypted Secrets & Vars,MISSING,P1,OX-048,TC-M8-05,-
+OX-047,M8-CICD,Real ox.yaml YAML parser & triggers (push/PR/tag/schedule/manual/API),WORKING,P0,OX-027,TC-M8-01,ox-workflow/internal/workflow/parser_test.go
+OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/labels,WORKING,P0,OX-006,TC-M8-02,ox-repository/internal/server/m8_ci_http_test.go
+OX-049,M8-CICD,Isolated Docker/K8s sandboxes (CPU/Mem/Timeout/Net/Fork-secret isolation) & live masked logs,WORKING,P0,OX-048,TC-M8-03,ox-runner/pkg/runner/runner_test.go
+OX-050,M8-CICD,Wire all 8 stages to real tools (validate/Gitleaks/Semgrep/tests/build/SBOM+cosign/deploy/SLO/evidence),WORKING,P0,OX-049,TC-M8-04,ox-workflow/internal/workflow/engine_test.go
+OX-051,M8-CICD,Artifacts / Cache / Environments / Deployment approvals / Encrypted Secrets & Vars,WORKING,P1,OX-048,TC-M8-05,ox-repository/internal/server/m8_ci_http_test.go
 OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz checks for 15 domains,PARTIAL,P0,OX-006,TC-M14-01,ox-ui/app/domains/page.tsx
 OX-053,M14-Evidence,Append-only Postgres/WORM RFC 8785 Evidence Ledger with hash chaining/tamper check/export,PARTIAL,P0,OX-006,TC-M14-02,ox-evidence/internal/evidence/store.go
 OX-054,M9-Releases,Releases/Drafts/Pre-releases/Notes/Checksums/Assets backed by Git tags & object store,MISSING,P1,OX-035,TC-M9-01,-
