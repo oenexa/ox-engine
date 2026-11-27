@@ -38,13 +38,13 @@ OX-036,M4-Code,Split diff view + Compare arbitrary refs + Git Blame + Commit GPG
 OX-037,M6-Gov,Branch & tag protection rulesets (require reviews/checks/no force push),WORKING,P0,OX-018,TC-M6-01,ox-repository/internal/server/m6_protection_test.go
 OX-038,M6-Gov,Four-Eyes enforcement (author & last pusher cannot approve; enforced on API/Git/Web),WORKING,P0,OX-003,TC-M6-02,ox-repository/internal/server/m6_protection_test.go
 OX-039,M6-Gov,Push protection for secrets (pre-receive hook) & audited governance bypass,WORKING,P0,OX-027,TC-M6-03,ox-repository/internal/gitstore/hooks_test.go
-OX-040,M5-PRs,Open/Update/Close/Reopen/Draft PRs persisted in PostgreSQL,PARTIAL,P0,OX-006,TC-M5-01,ox-repository/internal/collab/pg_store.go
-OX-041,M5-PRs,PR Commits/Files/Checks tabs + Line & multi-line review comments/suggestions/resolve,MISSING,P0,OX-040,TC-M5-02,-
-OX-042,M5-PRs,CODEOWNERS auto-reviewers + Approve/Request changes/Dismiss + Conflict detection,MISSING,P1,OX-040,TC-M5-03,-
-OX-043,M5-PRs,Merge strategies (merge commit/squash/rebase) + Auto-merge + Merge queue + Revert,PARTIAL,P0,OX-038,TC-M5-04,ox-repository/internal/gitstore/ops.go
-OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),PARTIAL,P0,OX-006,TC-M7-01,ox-repository/internal/collab/pg_store.go
-OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,MISSING,P1,OX-044,TC-M7-02,-
-OX-046,M7-Issues,Sub-issues/Dependencies + Search/Filters + Projects (Table/Board/Roadmap) + Discussions,MISSING,P2,OX-044,TC-M7-03,-
+OX-040,M5-PRs,Open/Update/Close/Reopen/Draft PRs persisted in PostgreSQL,WORKING,P0,OX-006,TC-M5-01,ox-repository/internal/collab/pg_store.go
+OX-041,M5-PRs,PR Commits/Files/Checks tabs + Line & multi-line review comments/suggestions/resolve,WORKING,P0,OX-040,TC-M5-02,ox-repository/internal/server/m5_collab_test.go
+OX-042,M5-PRs,CODEOWNERS auto-reviewers + Approve/Request changes/Dismiss + Conflict detection,WORKING,P1,OX-040,TC-M5-03,ox-repository/internal/server/m5_collab_test.go
+OX-043,M5-PRs,Merge strategies (merge commit/squash/rebase) + Auto-merge + Merge queue + Revert,WORKING,P0,OX-038,TC-M5-04,ox-repository/internal/gitstore/ops.go
+OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),WORKING,P0,OX-006,TC-M7-01,ox-repository/internal/server/m5_collab_test.go
+OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,PARTIAL,P1,OX-044,TC-M7-02,ox-repository/internal/collab/pg_reviews_discussions.go
+OX-046,M7-Issues,Sub-issues/Dependencies + Search/Filters + Projects (Table/Board/Roadmap) + Discussions,WORKING,P2,OX-044,TC-M7-03,ox-repository/internal/server/m5_collab_test.go
 OX-047,M8-CICD,Real ox.yaml YAML parser & triggers (push/PR/tag/schedule/manual/API),MISSING,P0,OX-027,TC-M8-01,ox-workflow/internal/workflow/engine.go
 OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/labels,PARTIAL,P0,OX-006,TC-M8-02,ox-runner/pkg/runner/runner.go
 OX-049,M8-CICD,Isolated Docker/K8s sandboxes (CPU/Mem/Timeout/Net/Fork-secret isolation) & live masked logs,PARTIAL,P0,OX-048,TC-M8-03,ox-runner/pkg/runner/runner.go
