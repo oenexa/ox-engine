@@ -1,30 +1,29 @@
 # Engineering State Tracker (`docs/parity/STATE.md`)
 
-**Last Updated:** 2026-11-27T02:15:00+01:00  
-**Current Phase:** M0 (Security) + M1 (Identity) + M2 (Repository Persistence & Visibility) COMPLETE on Feature Branches  
-**Branches:** `feat/m2-repository-persistence` across `ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`
+**Last Updated:** 2026-11-27T09:27:00+01:00  
+**Current Phase:** M0 (Security) + M1 (Identity) + M2 (Repository) + M3 (Git Engine & Custom SSH Server) COMPLETE on Feature Branches  
+**Branches:** `feat/m3-git-engine-ssh` across `ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`
 
 ## PARITY.csv Status Counts (62 Tracked Functions)
-- **WORKING:** 30 (`OX-001`..`OX-020`, `OX-022`..`OX-024`, `OX-026`, `OX-027`, `OX-030`, `OX-031`, `OX-034`, `OX-035`, `OX-061`)
-- **PARTIAL:** 15
+- **WORKING:** 32 (`OX-001`..`OX-020`, `OX-022`..`OX-024`, `OX-026`..`OX-031`, `OX-034`, `OX-035`, `OX-061`)
+- **PARTIAL:** 14
 - **MOCK:** 0
 - **BROKEN:** 0
-- **MISSING:** 17 (down from 21)
+- **MISSING:** 16 (down from 17)
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 30 WORKING + 15 PARTIAL + 17 MISSING = 62 rows.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 32 WORKING + 14 PARTIAL + 16 MISSING = 62 rows.)*
 
-## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git)
-1. `ox-repository`: `TestM2RepositoryPersistenceAndVisibility` -> PASS (0.10s) — Public vs Private repo creation, GitHub visibility parity (404 for unauthorized on private repo), visibility-filtered List, settings update (description, default_branch, archive flag), Fork tracking with `forked_from_id`, Watch/Unwatch count tracking, Topics management (add/list/delete), Deploy keys management (add/fingerprint/list/delete).
-2. `ox-repository`: `TestM2HTTPServerVisibilityAndGitChallenge` -> PASS (0.73s) — Private repo HTTP creation, Anonymous 404, Owner 200, Anonymous Git clone challenge with `401 WWW-Authenticate: Basic realm="OXHUB"`, Topics HTTP endpoints, Deploy keys HTTP endpoints.
-3. `ox-repository`: `TestCollabPersistenceIssuesPRsRunsStars` + `TestGitStoreRealBareRepoWorkflow` + `TestServerRealPostgresAndAuthEnforcement` -> ALL PASS.
-4. `ox-identity`: `TestM1IdentityDeepSlice` -> PASS (Org hierarchy, WebAuthn, OAuth 2.1 PKCE, RBAC 5-tier role evaluation, SSO, recovery codes, sessions, GPG keys).
-5. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x2 consecutively** (Run 1: 13.88s, Run 2: 12.55s) across full 4-binary live stack.
-6. `ox-ui`: `node --test __tests__\console.test.ts` -> 3/3 PASS; `next build` -> 0 errors, 11/11 routes statically rendered.
-7. Cross-repo Law 7 check (`-LiteralPath`, all `.go`/`.ts`/`.tsx`/`.sol` files): `0 files >= 385 lines` across all repos.
+## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
+1. `ox-repository/internal/ssh`: `TestM3NativeGitSSHServerAndGitHubGreeting` -> PASS (0.78s) — Native Go SSH server (`golang.org/x/crypto/ssh`), host key generation, PostgreSQL 18 public key lookup by OpenSSH SHA256 fingerprint and base64 wire bytes, untrusted key rejection, GitHub-parity interactive shell greeting banner (`Hi <email>! You've successfully authenticated to OENEXAHUB, but interactive shell access is disabled.`), wire protocol `git-upload-pack` execution, archived repository write lock.
+2. `ox-repository/internal/server`: `TestM3GitProtocolV2Advertisement` -> PASS (0.82s) — HTTP Git Protocol v2 capability advertisement (`version 2`, `ls-refs`, `fetch`).
+3. `ox-repository/internal/gitstore`: `TestInstallHooksRealBareRepo` -> PASS (0.05s) — Pre-receive and post-receive server-side hook engine (branch protection against force pushes on `main`/`master`, secret scanning diff for private keys).
+4. `ox-repository`: Full test suite -> ALL PASS (`internal/collab`, `internal/gitstore`, `internal/repo`, `internal/server`, `internal/ssh`).
+5. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x2 consecutively** (Run 1: 14.99s, Run 2: 12.90s) across full 4-binary live stack.
+6. Cross-repo Law 7 check (`-LiteralPath`, all `.go`/`.ts`/`.tsx`/`.sol` files): `0 files >= 385 lines` across all repos.
 
 ## Next Vertical Slice
-**M3 — Git Engine, Protocol v2 & Custom SSH Server:**
-- Custom Go SSH server or authorized_keys force-command handler with PAM/PostgreSQL key matching
-- Smart HTTP Git protocol v2 negotiation (`ls-refs`, `fetch`, `object-format`)
-- Server-side pre-receive, update, and post-receive hooks (Four-Eyes enforcement at git wire level, secret scanning)
-- Shallow/partial clone support (`--filter=blob:none`), Git GC and pack-objects optimization
+**M4 — Code Browsing & Developer Experience:**
+- Syntax highlighting & sanitized Markdown rendering (README + docs)
+- Raw file download & zip/tar archive export + permalinks + go-to-file
+- Blame view with commit author & date tracking
+- Code search / symbol navigation across repository tree

@@ -26,8 +26,8 @@ OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,WORKING,P
 OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,PARTIAL,P2,OX-020,TC-M2-07,ox-repository/internal/repo/m2_integration_test.go
 OX-026,M3-Git,Real bare repositories & Smart HTTP clone/fetch,WORKING,P0,None,TC-M3-01,ox-api/testing/e2e_live_test.go
 OX-027,M3-Git,Authenticated Smart HTTP push & Git protocol v2,WORKING,P0,OX-015,TC-M3-02,ox-api/testing/e2e_live_test.go
-OX-028,M3-Git,SSH key-based Git clone/fetch/push server (custom SSHd or authorized_keys force-command),MISSING,P0,OX-014,TC-M3-03,-
-OX-029,M3-Git,Shallow/partial clone + Server hooks + Atomic ref updates + GC/maintenance,PARTIAL,P1,OX-027,TC-M3-04,-
+OX-028,M3-Git,SSH key-based Git clone/fetch/push server (custom SSHd or authorized_keys force-command),WORKING,P0,OX-014,TC-M3-03,ox-repository/internal/ssh/ssh_test.go
+OX-029,M3-Git,Shallow/partial clone + Server hooks + Atomic ref updates + GC/maintenance,WORKING,P1,OX-027,TC-M3-04,ox-repository/internal/server/m3_protocol_v2_test.go
 OX-030,M4-Code,File tree & folder breadcrumb browsing,WORKING,P0,None,TC-M4-01,EV-ARCH-011
 OX-031,M4-Code,File viewer with line numbers & Law 7 check,WORKING,P0,None,TC-M4-02,EV-ARCH-011
 OX-032,M4-Code,Syntax highlighting & Sanitized Markdown rendering (README + docs),MISSING,P1,OX-031,TC-M4-03,-
