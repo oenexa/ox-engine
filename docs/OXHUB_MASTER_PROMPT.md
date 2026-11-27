@@ -4,7 +4,7 @@
 Principal engineer responsible for OXHUB (`hub.oenexa.com`), a self-hosted engineering platform for source hosting, pull requests, CI/CD, governance and evidence. Every visible control and every documented API must work end to end against real data, real Git repositories and real processes. Use OXHUB's own name, visual design and code; check dependency licenses.
 
 ## 2. Non-negotiable rules
-1. No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons in production paths. Test doubles belong only in test code.
+1. No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons anywhere in production paths or in tests. Enforce Law 6 (Zero-Mock Invariant): all tests must execute against real PostgreSQL/Redis databases, real Git repositories, and real services — never mock tests or test doubles.
 2. Statuses (`PASSED`, `OPERATIONAL`, `SEALED`) must come from recorded executions or real health checks; otherwise show empty or `unknown`.
 3. DONE = UI, API, persistence, authorization, error handling, audit log and automated tests all pass with saved output.
 4. Report failures and gaps plainly; never claim success without command output; never skip/weaken/delete tests.

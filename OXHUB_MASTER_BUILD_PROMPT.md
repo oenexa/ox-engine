@@ -12,7 +12,7 @@ Reproduce behaviour and workflows from public documentation. Use OXHUB's own nam
 
 ## 2. Non-negotiable rules
 
-1. No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons in production paths. Test doubles belong only in test code.
+1. No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons anywhere in production paths or in tests. Enforce Law 6 (Zero-Mock Invariant) strictly: all tests must execute against real databases (PostgreSQL, Redis), real Git repositories, and real services — never mock tests or synthetic test doubles.
 2. A status such as PASSED, OPERATIONAL or SEALED must come from a recorded execution or health check. With no data, show an empty or "unknown" state.
 3. A function is DONE only when UI, API, persistence, authorization, error handling, audit log and automated tests all work, and you have run them and saved the output.
 4. Never claim success without command output. Report failures and gaps plainly. Never skip, weaken or delete a test to make it pass.
@@ -80,7 +80,7 @@ Anything GitHub offers that is not listed here: add it to PARITY.csv as MISSING 
 - Reliability: idempotent jobs, retries with backoff, no lost pushes or jobs after restart.
 - Performance: propose measurable p95 targets for pages, API, clone and search, then load test them.
 - UI: responsive, keyboard accessible (WCAG 2.2 AA), dark and light, with loading, empty, error and permission-denied states.
-- Tests: unit, integration with real database and Git, API contract, browser end to end, security, load.
+- Tests (Law 6 Zero-Mock): unit, integration with real PostgreSQL/Redis databases and real Git repositories, API contract, browser end to end, security, load — zero mocks or stubs permitted in test code.
 
 ## 6. Execution order
 
