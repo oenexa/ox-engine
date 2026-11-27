@@ -1,19 +1,19 @@
 id,module,function,current_state,priority,dependencies,acceptance_test,evidence_link
-OX-001,M0-Security,Block anonymous access to all write APIs (POST/PATCH/PUT/DELETE),BROKEN,P0,None,TC-M0-SEC-01,SECURITY_AUDIT.md#CRITICAL-01
-OX-002,M0-Security,Remove /api/v1/commands/dispatch stub and wildcard CORS,BROKEN,P0,None,TC-M0-SEC-02,SECURITY_AUDIT.md#CRITICAL-02
-OX-003,M0-Security,Enforce server-verified actor identity (prevent PR/Commit spoofing),BROKEN,P0,OX-001,TC-M0-SEC-03,SECURITY_AUDIT.md#CRITICAL-03
-OX-004,M0-Security,Remove leaked VPS IP 62.210.92.60 & OS paths from UI/APIs,BROKEN,P0,None,TC-M0-SEC-04,SECURITY_AUDIT.md#HIGH-01
-OX-005,M0-Security,Rate limit expensive endpoints (/security /actions/run) and strip internal headers,MISSING,P0,None,TC-M0-SEC-05,SECURITY_AUDIT.md#HIGH-02
-OX-006,M0-Infra,Wire Postgres (ox_platform) & Redis (oenexa-redis) persistence drivers,MISSING,P0,None,TC-M0-DB-01,ARCHITECTURE.md#2
-OX-007,M1-IAM,User signup/invite & password hashing persisted in PostgreSQL,PARTIAL,P0,OX-006,TC-M1-01,ox-identity/internal/identity/service.go
-OX-008,M1-IAM,Sign in / Sign out UI + HttpOnly session & OAuth 2.1 PKCE HTTP endpoints,MISSING,P0,OX-007,TC-M1-02,ox-identity/internal/server/server.go
+OX-001,M0-Security,Block anonymous access to all write APIs (POST/PATCH/PUT/DELETE),WORKING,P0,None,TC-M0-SEC-01,ox-api/testing/e2e_live_test.go
+OX-002,M0-Security,Remove /api/v1/commands/dispatch stub and wildcard CORS,WORKING,P0,None,TC-M0-SEC-02,ox-api/testing/api_test.go
+OX-003,M0-Security,Enforce server-verified actor identity (prevent PR/Commit spoofing),WORKING,P0,OX-001,TC-M0-SEC-03,ox-api/testing/e2e_live_test.go
+OX-004,M0-Security,Remove leaked VPS IP 62.210.92.60 & OS paths from UI/APIs,WORKING,P0,None,TC-M0-SEC-04,ox-ui/components/Navbar.tsx
+OX-005,M0-Security,Rate limit expensive endpoints (/security /actions/run) and strip internal headers,WORKING,P0,None,TC-M0-SEC-05,ox-api/internal/server/middleware.go
+OX-006,M0-Infra,Wire Postgres (ox_platform) & Redis (oenexa-redis) persistence drivers,WORKING,P0,None,TC-M0-DB-01,ox-engine/pkg/db/db_test.go
+OX-007,M1-IAM,User signup/invite & password hashing persisted in PostgreSQL,WORKING,P0,OX-006,TC-M1-01,ox-identity/internal/identity/pg_store_test.go
+OX-008,M1-IAM,Sign in / Sign out UI + HttpOnly session & OAuth 2.1 PKCE HTTP endpoints,PARTIAL,P0,OX-007,TC-M1-02,ox-ui/app/login/page.tsx
 OX-009,M1-IAM,Email verification & password reset flows,MISSING,P1,OX-007,TC-M1-03,-
 OX-010,M1-IAM,Passkeys / WebAuthn registration & authentication HTTP/UI flows,PARTIAL,P1,OX-008,TC-M1-04,ox-identity/internal/identity/service.go
-OX-011,M1-IAM,TOTP MFA verification & recovery codes HTTP/UI flows,PARTIAL,P0,OX-008,TC-M1-05,ox-identity/internal/identity/totp.go
+OX-011,M1-IAM,TOTP MFA verification & recovery codes HTTP/UI flows,PARTIAL,P0,OX-008,TC-M1-05,ox-ui/app/settings/page.tsx
 OX-012,M1-IAM,OIDC / SAML SSO external identity provider integration,MISSING,P2,OX-008,-,-
-OX-013,M1-IAM,Active session management & revocation in Redis,MISSING,P1,OX-006,TC-M1-06,-
-OX-014,M1-IAM,User SSH keys & GPG keys upload/management,MISSING,P0,OX-008,TC-M1-07,-
-OX-015,M1-IAM,Scoped expiring Personal Access Tokens (PATs) for API & Git HTTPS,MISSING,P0,OX-008,TC-M1-08,-
+OX-013,M1-IAM,Active session management & revocation in Redis,WORKING,P1,OX-006,TC-M1-06,ox-api/testing/e2e_live_test.go
+OX-014,M1-IAM,User SSH keys & GPG keys upload/management,PARTIAL,P0,OX-008,TC-M1-07,ox-identity/internal/server/server.go
+OX-015,M1-IAM,Scoped expiring Personal Access Tokens (PATs) for API & Git HTTPS,WORKING,P0,OX-008,TC-M1-08,ox-api/testing/e2e_live_test.go
 OX-016,M1-IAM,OAuth apps registration & consent flow,MISSING,P2,OX-008,-,-
 OX-017,M1-IAM,User profiles / Organizations / Teams REST & UI,PARTIAL,P1,OX-007,TC-M1-09,ox-identity/migrations/001_identity_schema.sql
 OX-018,M1-IAM,Nested repo/org roles (Read Triage Write Maintain Admin) & custom roles,PARTIAL,P0,OX-017,TC-M1-10,ox-identity/internal/identity/service.go
@@ -22,35 +22,35 @@ OX-020,M2-Repos,Repository visibility (public/private/internal) enforcement acro
 OX-021,M2-Repos,Import / Mirror external repository,MISSING,P2,OX-019,TC-M2-03,-
 OX-022,M2-Repos,Fork & upstream sync,MISSING,P1,OX-019,TC-M2-04,-
 OX-023,M2-Repos,Template repositories / Rename / Transfer / Archive / Soft-Delete & Restore,MISSING,P1,OX-019,TC-M2-05,-
-OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,PARTIAL,P1,OX-019,TC-M2-06,ox-repository/internal/collab/store.go
+OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,PARTIAL,P1,OX-019,TC-M2-06,ox-repository/internal/collab/pg_store.go
 OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,MISSING,P2,OX-020,TC-M2-07,-
-OX-026,M3-Git,Real bare repositories & Smart HTTP clone/fetch,WORKING,P0,None,TC-M3-01,EV-ARCH-011
-OX-027,M3-Git,Authenticated Smart HTTP push & Git protocol v2,PARTIAL,P0,OX-015,TC-M3-02,ox-repository/internal/server/git_http.go
+OX-026,M3-Git,Real bare repositories & Smart HTTP clone/fetch,WORKING,P0,None,TC-M3-01,ox-api/testing/e2e_live_test.go
+OX-027,M3-Git,Authenticated Smart HTTP push & Git protocol v2,WORKING,P0,OX-015,TC-M3-02,ox-api/testing/e2e_live_test.go
 OX-028,M3-Git,SSH key-based Git clone/fetch/push server (custom SSHd or authorized_keys force-command),MISSING,P0,OX-014,TC-M3-03,-
 OX-029,M3-Git,Shallow/partial clone + Server hooks + Atomic ref updates + GC/maintenance,PARTIAL,P1,OX-027,TC-M3-04,-
 OX-030,M4-Code,File tree & folder breadcrumb browsing,WORKING,P0,None,TC-M4-01,EV-ARCH-011
 OX-031,M4-Code,File viewer with line numbers & Law 7 check,WORKING,P0,None,TC-M4-02,EV-ARCH-011
 OX-032,M4-Code,Syntax highlighting & Sanitized Markdown rendering (README + docs),MISSING,P1,OX-031,TC-M4-03,-
 OX-033,M4-Code,Raw file download & Zip/Tar archive export + Permalinks + Go-to-file,MISSING,P1,OX-030,TC-M4-04,-
-OX-034,M4-Code,Web create/edit/upload/delete file with authenticated commit,PARTIAL,P0,OX-001,TC-M4-05,ox-ui/components/repo/CodeTab.tsx
+OX-034,M4-Code,Web create/edit/upload/delete file with authenticated commit,WORKING,P0,OX-001,TC-M4-05,ox-api/testing/e2e_live_test.go
 OX-035,M4-Code,Branches / Tags list & Commit history + Unified diff viewer,WORKING,P0,None,TC-M4-06,EV-ARCH-011
 OX-036,M4-Code,Split diff view + Compare arbitrary refs + Git Blame + Commit GPG/SSH signature verification,PARTIAL,P1,OX-035,TC-M4-07,ox-repository/internal/gitstore/ops.go
 OX-037,M6-Gov,Branch & tag protection rulesets (require reviews/checks/no force push),MISSING,P0,OX-018,TC-M6-01,-
-OX-038,M6-Gov,Four-Eyes enforcement (author & last pusher cannot approve; enforced on API/Git/Web),PARTIAL,P0,OX-003,TC-M6-02,ox-repository/internal/collab/store.go
+OX-038,M6-Gov,Four-Eyes enforcement (author & last pusher cannot approve; enforced on API/Git/Web),PARTIAL,P0,OX-003,TC-M6-02,ox-api/testing/e2e_live_test.go
 OX-039,M6-Gov,Push protection for secrets (pre-receive hook) & audited governance bypass,MISSING,P0,OX-027,TC-M6-03,-
-OX-040,M5-PRs,Open/Update/Close/Reopen/Draft PRs persisted in PostgreSQL,PARTIAL,P0,OX-006,TC-M5-01,ox-ui/components/repo/PullRequestsTab.tsx
+OX-040,M5-PRs,Open/Update/Close/Reopen/Draft PRs persisted in PostgreSQL,PARTIAL,P0,OX-006,TC-M5-01,ox-repository/internal/collab/pg_store.go
 OX-041,M5-PRs,PR Commits/Files/Checks tabs + Line & multi-line review comments/suggestions/resolve,MISSING,P0,OX-040,TC-M5-02,-
 OX-042,M5-PRs,CODEOWNERS auto-reviewers + Approve/Request changes/Dismiss + Conflict detection,MISSING,P1,OX-040,TC-M5-03,-
 OX-043,M5-PRs,Merge strategies (merge commit/squash/rebase) + Auto-merge + Merge queue + Revert,PARTIAL,P0,OX-038,TC-M5-04,ox-repository/internal/gitstore/ops.go
-OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),PARTIAL,P0,OX-006,TC-M7-01,ox-ui/components/repo/IssuesTab.tsx
+OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),PARTIAL,P0,OX-006,TC-M7-01,ox-repository/internal/collab/pg_store.go
 OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,MISSING,P1,OX-044,TC-M7-02,-
 OX-046,M7-Issues,Sub-issues/Dependencies + Search/Filters + Projects (Table/Board/Roadmap) + Discussions,MISSING,P2,OX-044,TC-M7-03,-
 OX-047,M8-CICD,Real ox.yaml YAML parser & triggers (push/PR/tag/schedule/manual/API),MISSING,P0,OX-027,TC-M8-01,ox-workflow/internal/workflow/engine.go
 OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/labels,PARTIAL,P0,OX-006,TC-M8-02,ox-runner/pkg/runner/runner.go
 OX-049,M8-CICD,Isolated Docker/K8s sandboxes (CPU/Mem/Timeout/Net/Fork-secret isolation) & live masked logs,PARTIAL,P0,OX-048,TC-M8-03,ox-runner/pkg/runner/runner.go
-OX-050,M8-CICD,Wire all 8 stages to real tools (validate/Gitleaks/Semgrep/tests/build/SBOM+cosign/deploy/SLO/evidence),MOCK,P0,OX-049,TC-M8-04,ox-ui/lib/apiClient.ts
+OX-050,M8-CICD,Wire all 8 stages to real tools (validate/Gitleaks/Semgrep/tests/build/SBOM+cosign/deploy/SLO/evidence),PARTIAL,P0,OX-049,TC-M8-04,ox-ui/app/pipelines/page.tsx
 OX-051,M8-CICD,Artifacts / Cache / Environments / Deployment approvals / Encrypted Secrets & Vars,MISSING,P1,OX-048,TC-M8-05,-
-OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz checks for 15 domains,MOCK,P0,OX-006,TC-M14-01,ox-ui/app/domains/page.tsx
+OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz checks for 15 domains,PARTIAL,P0,OX-006,TC-M14-01,ox-ui/app/domains/page.tsx
 OX-053,M14-Evidence,Append-only Postgres/WORM RFC 8785 Evidence Ledger with hash chaining/tamper check/export,PARTIAL,P0,OX-006,TC-M14-02,ox-evidence/internal/evidence/store.go
 OX-054,M9-Releases,Releases/Drafts/Pre-releases/Notes/Checksums/Assets backed by Git tags & object store,MISSING,P1,OX-035,TC-M9-01,-
 OX-055,M9-Packages,Container (OCI) + npm + Maven + PyPI package registries,MISSING,P2,OX-008,TC-M9-02,-
@@ -59,5 +59,5 @@ OX-057,M11-Search,Permission-filtered search (code/repos/commits/issues/PRs/user
 OX-058,M13-API,OpenAPI 3.1 + GraphQL + Pagination + Rate limits + Signed Webhooks + Real `ox` CLI,PARTIAL,P1,OX-008,TC-M13-01,ox-engine/cmd/ox/main.go
 OX-059,M12-Docs,Git-backed Wiki + Static Pages with Caddy TLS + Code Snippets,MISSING,P2,OX-026,TC-M12-01,-
 OX-060,M15-Admin,Admin console + Audit log search/export + Feature flags + Backup & tested restore drill,MISSING,P1,OX-006,TC-M15-01,-
-OX-061,M15-Obs,Real Prometheus/Loki/Tempo telemetry (replace hardcoded metrics=42),MOCK,P1,OX-006,TC-M15-02,ox-api/internal/server/server.go
+OX-061,M15-Obs,Real Prometheus/Loki/Tempo telemetry (replace hardcoded metrics=42),WORKING,P1,OX-006,TC-M15-02,ox-monitor/cmd/ox-monitor/main_test.go
 OX-062,M16-AI,Permission-aware AI code suggestions (never able to approve or merge) with audit logs,PARTIAL,P2,OX-041,TC-M16-01,ox-agent/internal/agent/service.go

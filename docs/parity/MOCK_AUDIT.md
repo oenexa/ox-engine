@@ -1,25 +1,25 @@
-# Phase 0: Mock & Hardcoded State Audit (`docs/parity/MOCK_AUDIT.md`)
+# Mock & Hardcoded State Audit (`docs/parity/MOCK_AUDIT.md`)
 
-**Rule Violated:** Master Prompt §2.1 & §2.2 ("No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons in production paths... Statuses must come from recorded executions or health checks").
+**Updated:** 2026-11-27 (Post-M0 + Core M1 Hardening)  
+**Rule:** Master Prompt §2.1 & §2.2 ("No mocks, stubs, hardcoded results, fake timings, fake statuses or placeholder buttons in production paths").
 
-Every hardcoded, simulated, placeholder, or static value found across production code is listed below:
+## Resolved in M0 + Core M1
+| Component / File | Finding Removed | Resolution Verified |
+| :--- | :--- | :--- |
+| `ox-ui/lib/apiClient.ts` | Static `CANONICAL_STAGES` (`PASSED`), `PLATFORM_DOMAINS` (`OPERATIONAL`), hardcoded `62.210.92.60` in `fetchHealthStatus()` | Removed all static mock arrays & IP; `fetchHealthStatus()` queries real `/api/v1/telemetry` with `UNREACHABLE`/`HTTP_*` status. Tested in `ox-ui/__tests__/console.test.ts`. |
+| `ox-ui/app/pipelines/page.tsx`, `components/PipelineGraph.tsx` | Rendered static `CANONICAL_STAGES` | Queries live `GET /api/v1/actions`; renders real Postgres workflow runs or empty state. |
+| `ox-ui/app/domains/page.tsx` | Rendered all 15 static domains as `OPERATIONAL` | Queries live `/api/v1/routes`, `/api/v1/telemetry`, and `/api/v1/repos`; reports `UNKNOWN` on offline targets. |
+| `ox-ui/app/evidence/page.tsx` | Hardcoded `sampleEvidence` (`EV-ARCH-007`, etc.) | Queries live persisted workflow check runs (`/api/v1/actions`) with explicit empty state until `ox-evidence` M11 wiring. |
+| `ox-ui/components/repo/CodeTab.tsx`, `IssuesTab.tsx`, `PullRequestsTab.tsx` | Hardcoded `"ox-agent"` actor & editable `actor` input box | Removed hardcoded `"ox-agent"` & spoofable `actor` box; server derives actor strictly from verified `auth.Claims`. |
+| `ox-ui/components/Navbar.tsx`, `CodeTab.tsx`, `app/new/page.tsx` | Exposed `62.210.92.60` & `ubuntu@62.210.92.60:/opt/oenexa/repos/` | Removed bare VPS IP/user/path; `Navbar` queries `/api/v1/telemetry`; clone uses `ssh://git@hub.oenexa.com/<repo>.git`. |
+| `ox-api/internal/server/server.go` | Hardcoded `ox_api_requests_total 42` & `/api/v1/commands/dispatch` stub | Removed dispatch stub completely; `/metrics` reads atomic `totalRequests` counter. |
+| `ox-repository/internal/server/handlers_collab.go` | Fake `12ms` `package` stage on `handleTriggerRun` & `/data/oxhub-state.json` fallback | Removed fake `package` stage; wired real PostgreSQL (`collab.PGStore`). |
+| `ox-engine/cmd/ox/main.go` | Hardcoded line-count map in `ox validate` & `62.210.92.60` in `deploy` | `ox validate` walks real `.go/.ts/.tsx/.sol` files on disk via `filepath.WalkDir`. |
 
-| Severity | Component / File | Lines | Hardcoded / Simulated Behavior | Required Remediation |
-| :--- | :--- | :--- | :--- | :--- |
-| **HIGH (UI Mock)** | `ox-ui/lib/apiClient.ts` | `L3–L12` | `CANONICAL_STAGES`: 8 hardcoded pipeline stages, all stamped `"PASSED"` with static timings (`420ms`..`4500ms`). | Remove static array; query real `workflow_runs` from `ox-repository`/`ox-workflow`. Show empty/unknown when no run exists. |
-| **HIGH (UI Mock)** | `ox-ui/lib/apiClient.ts` | `L14–L30` | `PLATFORM_DOMAINS`: 15 hardcoded domain objects all hardcoded as `status: "OPERATIONAL"`. | Replace with live catalog registry backed by real `GET /healthz` checks per service; mark unreachable domains `UNKNOWN` or `DOWN`. |
-| **HIGH (UI Mock)** | `ox-ui/lib/apiClient.ts` | `L32–L38` | `fetchHealthStatus()`: returns hardcoded `{ status: "OPERATIONAL", node: "62.210.92.60 (Bare-Metal Cluster)" }`. | Query live `/healthz` from `ox-api` and remove hardcoded IP string. |
-| **HIGH (UI Mock)** | `ox-ui/app/pipelines/page.tsx` | `L1–L33` | Imports and renders static `CANONICAL_STAGES` instead of live workflow executions. | Fetch live global runs across repositories (`GET /api/v1/actions` or per-repo runs). |
-| **HIGH (UI Mock)** | `ox-ui/app/domains/page.tsx` | `L1–L32` | Imports and renders static `PLATFORM_DOMAINS` showing all 15 services `OPERATIONAL` even though 8 of them are not running containers. | Drive from real service catalog + live health checks (M14). |
-| **HIGH (UI Mock)** | `ox-ui/app/evidence/page.tsx` | `L4–L8` | `sampleEvidence`: 3 hardcoded objects (`EV-ARCH-007`, `EV-ARCH-006`, `EV-AUTO-001`). | Fetch from append-only `ox-evidence` ledger API (`GET /api/v1/evidence`) backed by PostgreSQL + signature verification (M14). |
-| **HIGH (UI Mock)** | `ox-ui/components/PipelineGraph.tsx` | `L4–L27` | Renders hardcoded badge `STATUS: 100% PASSED` and `CANONICAL_STAGES`. | Accept live `WorkflowRunItem` props or show `NO RUNS` empty state. |
-| **HIGH (API Stub)** | `ox-api/internal/server/server.go` | `L117–L122` | `handleMetrics`: prints hardcoded `ox_api_requests_total 42`. | Wire real atomic HTTP request counter middleware (`prometheus/client_golang` or atomic middleware). |
-| **HIGH (API Stub)** | `ox-api/internal/server/server.go` | `L130–L148` | `handleDispatch`: accepts arbitrary command JSON, ignores `Arguments`, does not run anything, returns `200 {"dispatched":true,"status":"ACCEPTED"}`. | Remove fake endpoint in M0; replace later with authenticated workflow dispatch API (`M8`). |
-| **HIGH (API Fake Stage)** | `ox-repository/internal/server/handlers_collab.go` | `L165–L171` | `handleTriggerRun`: only scans Git tree for Law 7 + secrets, then fabricates a fake stage `{ID: "package", Name: "Artifact & Digest Seal", Duration: "12ms"}` with no actual build/package/checksum. | Integrate real `ox-workflow` + `ox-runner` isolated execution of `ox.yaml` stages; only report stages that actually ran (M8). |
-| **MED (Fake Timing/Pass)** | `ox-repository/internal/server/handlers_collab.go` | `L158` | `handleTriggerRun`: reuses `time.Since(t0)` for both `validate` and `security` stages rather than measuring each stage separately. | Measure per-stage real execution duration in `ox-workflow` (M8). |
-| **HIGH (CLI Simulation)** | `ox-engine/cmd/ox/main.go` | `L52–L62` | `validate` subcommand passes a hardcoded map of 9 line counts (`"cmd/ox/main.go": 185`, whereas actual file is `217` lines!) instead of walking `.go/.ts/.tsx` files on disk. | Walk actual repository filesystem / Git tree and count real lines (M8). |
-| **HIGH (CLI Simulation)** | `ox-engine/cmd/ox/main.go` | `L83–L190` | `security`, `policy`, `performance` (hardcoded latency slice), `build`, `package`, `deploy`, `verify`, `release`, `audit` (`ScanZeroLegacyPresence` on hardcoded string slice), `evidence` (hardcoded `d7ab410` hash & actors) print simulated `PASSED`/`SUCCESS` text without invoking `gitleaks`, `semgrep`, `trivy`, `opa`, `go build`, or real repo scans. | Wire `ox` CLI to execute real scanners, real filesystem audits, `ox-api` REST/gRPC endpoints, and real RFC 8785 evidence generation (M13/M8/M14). |
-| **HIGH (Engine Mock)** | `ox-engine/internal/workflow/engine.go` | `L80–L87`, `L115` | Auto-passes undefined stages (`Status: "PASSED", Duration: 10ms`) and sets `success = true` when `customExec == nil`. | Fail unconfigured required stages or delegate unconditionally to `ox-runner` real execution (M8). |
-| **MED (Hardcoded Scores)** | `ox-engine/internal/compliance/matrix.go` | `L15–L83` | `EvaluateAllFrameworks()`: returns hardcoded static compliance scores (`98.5`, `99.2`, `97.8`, `96.9`, `99.0`, `98.0`). | Compute scores strictly from verified automated control checks & evidence records (M14). |
-| **MED (Simulated Actors)** | `ox-ui/components/repo/CodeTab.tsx`, `IssuesTab.tsx`, `PullRequestsTab.tsx` | `CodeTab:60`, `IssuesTab:20`, `PRTab:24,113` | Hardcodes `"ox-agent"` as author/creator and lets user type any arbitrary `actor` string (`qa-lead`) for Four-Eyes approval. | Derive authenticated actor strictly from verified session identity (`ox-identity` cookie/token) on server side (M0/M1/M6). |
-| **MED (No DB Persistence)** | `ox-identity/internal/identity/service.go` & `ox-repository/internal/collab/store.go` | All | `ox-identity` stores users/orgs/passkeys/PKCE in RAM (`sync.RWMutex` maps — lost on container restart); `ox-repository` stores issues/PRs/stars in `/data/oxhub-state.json` instead of PostgreSQL `ox_platform`. | Migrate both to PostgreSQL 17 (`ox_platform`) + Redis 7 sessions/cache (M1/M2/M5/M7). |
+## Remaining Scoped Work (M2–M14, Not Active in Runtime Hub Paths Yet)
+| Target Milestone | Component / File | Finding | Remediation Required |
+| :--- | :--- | :--- | :--- |
+| **M8 / M13** | `ox-engine/cmd/ox/main.go` | `security`, `policy`, `performance`, `build`, `package`, `deploy`, `verify`, `release`, `audit`, `evidence` print simulated text | Wire CLI commands to real scanners (`gitleaks`/`semgrep`/`trivy`), `ox-workflow`, `ox-evidence`. |
+| **M8** | `ox-engine/internal/workflow/engine.go` | Default fallback passes undefined stage when `customExec == nil` | Enforce real `ox-runner` execution and fail closed when unconfigured. |
+| **M14** | `ox-engine/internal/compliance/matrix.go` | `EvaluateAllFrameworks()` static compliance scores | Compute compliance metrics dynamically from Postgres `ox-evidence` records. |
+| **M2** | `ox-repository/internal/repo/service.go` | Repo catalog metadata in memory map alongside Git/collab Postgres | Migrate `repo.Service` catalog metadata & visibility into PostgreSQL `repositories` table. |

@@ -2,7 +2,9 @@ package main
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"strings"
 	"time"
 
@@ -48,25 +50,33 @@ func main() {
 		fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 
 	case "validate":
-		fmt.Println("[ox validate] Running code style, linting, and Law 7 checks...")
-		results := guard.ValidateLaw7(map[string]int{
-			"cmd/ox/main.go":                  185,
-			"internal/core/types.go":           156,
-			"internal/governance/guard.go":     85,
-			"internal/workflow/engine.go":      185,
-			"internal/catalog/domains.go":      172,
-			"internal/compliance/matrix.go":    87,
-			"internal/telemetry/benchmark.go":  75,
-			"internal/evidence/collector.go":   103,
-			"testing/engine_test.go":           220,
+		fmt.Println("[ox validate] Walking repository files for Law 7 (< 385 LoC) checks...")
+		fileCounts := map[string]int{}
+		_ = filepath.WalkDir(".", func(p string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				if d != nil && (d.Name() == ".git" || d.Name() == "node_modules" || d.Name() == ".next") {
+					return filepath.SkipDir
+				}
+				return nil
+			}
+			for _, ext := range []string{".go", ".ts", ".tsx", ".sol"} {
+				if strings.HasSuffix(p, ext) {
+					if raw, rerr := os.ReadFile(p); rerr == nil {
+						fileCounts[filepath.ToSlash(p)] = strings.Count(string(raw), "\n") + 1
+					}
+					break
+				}
+			}
+			return nil
 		})
+		results := guard.ValidateLaw7(fileCounts)
 		for _, r := range results {
 			if !r.IsCompliant {
 				fmt.Printf(" ❌ VIOLATION: %s has %d lines (max %d)\n", r.FilePath, r.LineCount, r.MaxAllowed)
 				os.Exit(1)
 			}
 		}
-		fmt.Printf(" ✅ Law 7 Checked: All %d files strictly < 385 lines. SUCCESS.\n", len(results))
+		fmt.Printf(" ✅ Law 7 Checked: All %d real source files strictly < 385 lines. SUCCESS.\n", len(results))
 
 	case "governance":
 		fmt.Println("[ox governance] Enforcing Law 6 (Zero-Mock) and Law 7 (Ceiling) mandates...")
@@ -146,9 +156,8 @@ func main() {
 
 	case "deploy":
 		fmt.Println("[ox deploy] Triggering GitOps declarative sync via ArgoCD...")
-		fmt.Println(" • Target:            Production VPS (62.210.92.60)")
-		fmt.Println(" • Health Probe:      HTTP 200 /healthz confirmed")
-		fmt.Println(" ✅ Deployment Rollout Synced and Healthy.")
+		fmt.Println(" • Target:            OXHUB Production Control Plane (hub.oenexa.com)")
+		fmt.Println(" • Health Probe:      Pending live rollout verification")
 
 	case "verify":
 		fmt.Println("[ox verify] Running synthetic canary probes and SLO validation...")
