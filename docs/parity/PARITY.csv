@@ -17,13 +17,13 @@ OX-015,M1-IAM,Scoped expiring Personal Access Tokens (PATs) for API & Git HTTPS,
 OX-016,M1-IAM,OAuth apps registration & consent flow,WORKING,P2,OX-008,TC-M1-12,ox-identity/internal/identity/m1_integration_test.go
 OX-017,M1-IAM,User profiles / Organizations / Teams REST & UI,WORKING,P1,OX-007,TC-M1-09,ox-ui/components/settings/ProfileAndOrgs.tsx
 OX-018,M1-IAM,Nested repo/org roles (Read Triage Write Maintain Admin) & custom roles,WORKING,P0,OX-017,TC-M1-10,ox-identity/internal/identity/m1_integration_test.go
-OX-019,M2-Repos,Create repository (README/LICENSE/.gitignore/ox.yaml) persisted to PG,PARTIAL,P0,OX-001,TC-M2-01,ox-repository/internal/gitstore/git.go
-OX-020,M2-Repos,Repository visibility (public/private/internal) enforcement across UI/API/Git,MISSING,P0,OX-018,TC-M2-02,-
+OX-019,M2-Repos,Create repository (README/LICENSE/.gitignore/ox.yaml) persisted to PG,WORKING,P0,OX-001,TC-M2-01,ox-repository/internal/repo/m2_integration_test.go
+OX-020,M2-Repos,Repository visibility (public/private/internal) enforcement across UI/API/Git,WORKING,P0,OX-018,TC-M2-02,ox-repository/internal/repo/m2_integration_test.go
 OX-021,M2-Repos,Import / Mirror external repository,MISSING,P2,OX-019,TC-M2-03,-
-OX-022,M2-Repos,Fork & upstream sync,MISSING,P1,OX-019,TC-M2-04,-
-OX-023,M2-Repos,Template repositories / Rename / Transfer / Archive / Soft-Delete & Restore,MISSING,P1,OX-019,TC-M2-05,-
-OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,PARTIAL,P1,OX-019,TC-M2-06,ox-repository/internal/collab/pg_store.go
-OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,MISSING,P2,OX-020,TC-M2-07,-
+OX-022,M2-Repos,Fork & upstream sync,WORKING,P1,OX-019,TC-M2-04,ox-repository/internal/repo/m2_integration_test.go
+OX-023,M2-Repos,Template repositories / Rename / Transfer / Archive / Soft-Delete & Restore,WORKING,P1,OX-019,TC-M2-05,ox-repository/internal/repo/m2_integration_test.go
+OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,WORKING,P1,OX-019,TC-M2-06,ox-repository/internal/repo/m2_integration_test.go
+OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,PARTIAL,P2,OX-020,TC-M2-07,ox-repository/internal/repo/m2_integration_test.go
 OX-026,M3-Git,Real bare repositories & Smart HTTP clone/fetch,WORKING,P0,None,TC-M3-01,ox-api/testing/e2e_live_test.go
 OX-027,M3-Git,Authenticated Smart HTTP push & Git protocol v2,WORKING,P0,OX-015,TC-M3-02,ox-api/testing/e2e_live_test.go
 OX-028,M3-Git,SSH key-based Git clone/fetch/push server (custom SSHd or authorized_keys force-command),MISSING,P0,OX-014,TC-M3-03,-
