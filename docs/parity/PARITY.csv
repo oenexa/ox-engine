@@ -54,7 +54,7 @@ OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz chec
 OX-053,M14-Evidence,Append-only Postgres/WORM RFC 8785 Evidence Ledger with hash chaining/tamper check/export,WORKING,P0,OX-006,TC-M14-02,ox-evidence/internal/evidence/pg_ledger_test.go
 OX-054,M9-Releases,Releases/Drafts/Pre-releases/Notes/Checksums/Assets backed by Git tags & object store,WORKING,P1,OX-035,TC-M9-01,ox-repository/internal/server/m9_releases_http_test.go
 OX-055,M9-Packages,Container (OCI) + npm + Maven + PyPI package registries,WORKING,P2,OX-008,TC-M9-02,ox-repository/internal/server/m9_releases_http_test.go
-OX-056,M10-Security,Dependency graph + Vulnerability alerts + Code scanning (SARIF) + Secret scanning + Advisories,PARTIAL,P1,OX-050,TC-M10-01,ox-repository/internal/gitstore/ops.go
+OX-056,M10-Security,Dependency graph + Vulnerability alerts + Code scanning (SARIF) + Secret scanning + Advisories,WORKING,P1,OX-050,TC-M10-01,ox-repository/internal/server/m10_devsecops_http_test.go
 OX-057,M11-Search,Permission-filtered search (code/repos/commits/issues/PRs/users) + Command palette + Notifications,MISSING,P1,OX-020,TC-M11-01,-
 OX-058,M13-API,OpenAPI 3.1 + GraphQL + Pagination + Rate limits + Signed Webhooks + Real `ox` CLI,PARTIAL,P1,OX-008,TC-M13-01,ox-engine/cmd/ox/main.go
 OX-059,M12-Docs,Git-backed Wiki + Static Pages with Caddy TLS + Code Snippets,MISSING,P2,OX-026,TC-M12-01,-
