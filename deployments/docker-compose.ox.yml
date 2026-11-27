@@ -13,6 +13,9 @@ services:
       DB_NAME: ox_platform
       REDIS_HOST: oenexa-redis
       REDIS_PORT: "6379"
+      OX_REPOSITORY_URL: http://ox-repository:8082
+      OX_IDENTITY_URL: http://ox-identity:8081
+      OX_MONITOR_URL: http://ox-monitor:8083
     networks:
       - oenexa-net
     healthcheck:
@@ -51,6 +54,11 @@ services:
       OX_HTTP_PORT: "8082"
       OX_GRPC_PORT: "9092"
       OX_REDIS_ADDR: oenexa-redis:6379
+      OX_REPOS_DIR: /repos
+      OX_DATA_DIR: /data
+    volumes:
+      - /opt/oenexa/repos:/repos
+      - /opt/oenexa/data/oxhub:/data
     networks:
       - oenexa-net
     healthcheck:
