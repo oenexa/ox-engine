@@ -50,8 +50,8 @@ OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/la
 OX-049,M8-CICD,Isolated Docker/K8s sandboxes (CPU/Mem/Timeout/Net/Fork-secret isolation) & live masked logs,WORKING,P0,OX-048,TC-M8-03,ox-runner/pkg/runner/runner_test.go
 OX-050,M8-CICD,Wire all 8 stages to real tools (validate/Gitleaks/Semgrep/tests/build/SBOM+cosign/deploy/SLO/evidence),WORKING,P0,OX-049,TC-M8-04,ox-workflow/internal/workflow/engine_test.go
 OX-051,M8-CICD,Artifacts / Cache / Environments / Deployment approvals / Encrypted Secrets & Vars,WORKING,P1,OX-048,TC-M8-05,ox-repository/internal/server/m8_ci_http_test.go
-OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz checks for 15 domains,PARTIAL,P0,OX-006,TC-M14-01,ox-ui/app/domains/page.tsx
-OX-053,M14-Evidence,Append-only Postgres/WORM RFC 8785 Evidence Ledger with hash chaining/tamper check/export,PARTIAL,P0,OX-006,TC-M14-02,ox-evidence/internal/evidence/store.go
+OX-052,M14-Evidence,Service Catalog backed by repo metadata + live /healthz checks for 15 domains,WORKING,P0,OX-006,TC-M14-01,ox-evidence/internal/evidence/pg_ledger_test.go
+OX-053,M14-Evidence,Append-only Postgres/WORM RFC 8785 Evidence Ledger with hash chaining/tamper check/export,WORKING,P0,OX-006,TC-M14-02,ox-evidence/internal/evidence/pg_ledger_test.go
 OX-054,M9-Releases,Releases/Drafts/Pre-releases/Notes/Checksums/Assets backed by Git tags & object store,MISSING,P1,OX-035,TC-M9-01,-
 OX-055,M9-Packages,Container (OCI) + npm + Maven + PyPI package registries,MISSING,P2,OX-008,TC-M9-02,-
 OX-056,M10-Security,Dependency graph + Vulnerability alerts + Code scanning (SARIF) + Secret scanning + Advisories,PARTIAL,P1,OX-050,TC-M10-01,ox-repository/internal/gitstore/ops.go
