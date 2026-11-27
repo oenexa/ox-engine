@@ -6,17 +6,17 @@ OX-004,M0-Security,Remove leaked VPS IP 62.210.92.60 & OS paths from UI/APIs,WOR
 OX-005,M0-Security,Rate limit expensive endpoints (/security /actions/run) and strip internal headers,WORKING,P0,None,TC-M0-SEC-05,ox-api/internal/server/middleware.go
 OX-006,M0-Infra,Wire Postgres (ox_platform) & Redis (oenexa-redis) persistence drivers,WORKING,P0,None,TC-M0-DB-01,ox-engine/pkg/db/db_test.go
 OX-007,M1-IAM,User signup/invite & password hashing persisted in PostgreSQL,WORKING,P0,OX-006,TC-M1-01,ox-identity/internal/identity/pg_store_test.go
-OX-008,M1-IAM,Sign in / Sign out UI + HttpOnly session & OAuth 2.1 PKCE HTTP endpoints,PARTIAL,P0,OX-007,TC-M1-02,ox-ui/app/login/page.tsx
-OX-009,M1-IAM,Email verification & password reset flows,MISSING,P1,OX-007,TC-M1-03,-
-OX-010,M1-IAM,Passkeys / WebAuthn registration & authentication HTTP/UI flows,PARTIAL,P1,OX-008,TC-M1-04,ox-identity/internal/identity/service.go
-OX-011,M1-IAM,TOTP MFA verification & recovery codes HTTP/UI flows,PARTIAL,P0,OX-008,TC-M1-05,ox-ui/app/settings/page.tsx
-OX-012,M1-IAM,OIDC / SAML SSO external identity provider integration,MISSING,P2,OX-008,-,-
+OX-008,M1-IAM,Sign in / Sign out UI + HttpOnly session & OAuth 2.1 PKCE HTTP endpoints,WORKING,P0,OX-007,TC-M1-02,ox-identity/internal/identity/m1_integration_test.go
+OX-009,M1-IAM,Email verification & password reset flows,WORKING,P1,OX-007,TC-M1-03,ox-identity/internal/identity/m1_integration_test.go
+OX-010,M1-IAM,Passkeys / WebAuthn registration & authentication HTTP/UI flows,WORKING,P1,OX-008,TC-M1-04,ox-identity/internal/identity/pg_passkey_oauth.go
+OX-011,M1-IAM,TOTP MFA verification & recovery codes HTTP/UI flows,WORKING,P0,OX-008,TC-M1-05,ox-identity/internal/identity/m1_integration_test.go
+OX-012,M1-IAM,OIDC / SAML SSO external identity provider integration,WORKING,P2,OX-008,TC-M1-11,ox-identity/internal/identity/m1_integration_test.go
 OX-013,M1-IAM,Active session management & revocation in Redis,WORKING,P1,OX-006,TC-M1-06,ox-api/testing/e2e_live_test.go
-OX-014,M1-IAM,User SSH keys & GPG keys upload/management,PARTIAL,P0,OX-008,TC-M1-07,ox-identity/internal/server/server.go
+OX-014,M1-IAM,User SSH keys & GPG keys upload/management,WORKING,P0,OX-008,TC-M1-07,ox-ui/components/settings/GPGAndSessions.tsx
 OX-015,M1-IAM,Scoped expiring Personal Access Tokens (PATs) for API & Git HTTPS,WORKING,P0,OX-008,TC-M1-08,ox-api/testing/e2e_live_test.go
-OX-016,M1-IAM,OAuth apps registration & consent flow,MISSING,P2,OX-008,-,-
-OX-017,M1-IAM,User profiles / Organizations / Teams REST & UI,PARTIAL,P1,OX-007,TC-M1-09,ox-identity/migrations/001_identity_schema.sql
-OX-018,M1-IAM,Nested repo/org roles (Read Triage Write Maintain Admin) & custom roles,PARTIAL,P0,OX-017,TC-M1-10,ox-identity/internal/identity/service.go
+OX-016,M1-IAM,OAuth apps registration & consent flow,WORKING,P2,OX-008,TC-M1-12,ox-identity/internal/identity/m1_integration_test.go
+OX-017,M1-IAM,User profiles / Organizations / Teams REST & UI,WORKING,P1,OX-007,TC-M1-09,ox-ui/components/settings/ProfileAndOrgs.tsx
+OX-018,M1-IAM,Nested repo/org roles (Read Triage Write Maintain Admin) & custom roles,WORKING,P0,OX-017,TC-M1-10,ox-identity/internal/identity/m1_integration_test.go
 OX-019,M2-Repos,Create repository (README/LICENSE/.gitignore/ox.yaml) persisted to PG,PARTIAL,P0,OX-001,TC-M2-01,ox-repository/internal/gitstore/git.go
 OX-020,M2-Repos,Repository visibility (public/private/internal) enforcement across UI/API/Git,MISSING,P0,OX-018,TC-M2-02,-
 OX-021,M2-Repos,Import / Mirror external repository,MISSING,P2,OX-019,TC-M2-03,-
