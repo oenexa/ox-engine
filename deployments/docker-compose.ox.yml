@@ -58,7 +58,7 @@ services:
       OX_DATA_DIR: /data
     volumes:
       - /opt/oenexa/repos:/repos
-      - /opt/oenexa/data/oxhub:/data
+      - /opt/oenexa/oxhub-data:/data
     networks:
       - oenexa-net
     healthcheck:
