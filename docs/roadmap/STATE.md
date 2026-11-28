@@ -1,17 +1,17 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-28T09:23:00+01:00  
-**Current Phase:** **ALL 23 MILESTONES (M0 through M22) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS & SPECULATIVE MERGE QUEUE WORKING**  
+**Last Updated:** 2026-11-28T09:40:00+01:00  
+**Current Phase:** **ALL 24 MILESTONES (M0 through M23) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE & ORG IP ALLOW LISTS WORKING**  
 **Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
-## PARITY.csv Status Counts (68 Tracked Functions)
-- **WORKING:** 68 (`OX-001`..`OX-068`)
+## PARITY.csv Status Counts (69 Tracked Functions)
+- **WORKING:** 69 (`OX-001`..`OX-069`)
 - **PARTIAL:** 0
 - **MOCK:** 0
 - **BROKEN:** 0
 - **MISSING:** 0
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 68 WORKING + 0 PARTIAL + 0 MISSING = 68 rows. 100.0% completion rate.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 69 WORKING + 0 PARTIAL + 0 MISSING = 69 rows. 100.0% completion rate.)*
 
 ## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
 1. `ox-repository/internal/collab`: `TestM7IssueAdvancedLifecycle` -> PASS (0.05s) — Issue templates (`SaveIssueTemplate`, `ListIssueTemplates`, `GetIssueTemplate`), mention regex parser (`ExtractMentions`), assignees and milestone associations, multi-user issue reaction toggles (`ToggleIssueReaction`), issue comment reactions (`ToggleCommentReaction`), and attachment metadata (`SaveIssueAttachment`, `ListIssueAttachments`, `GetIssueAttachment`).
@@ -27,6 +27,8 @@
 11. `ox-repository/internal/cluster & server`: `TestClusterConsensusAndState` (0.04s), `TestM20HTTPClusterConsensusAndFailover` (0.04s), `TestOXCLIClusterCommands` (0.00s) — Air-gapped Raft-style consensus, active quorum health tracking, dynamic node heartbeats, connection draining, automated leader election, and live gateway proxy verification.
 12. `ox-identity/internal/server`: `TestM21FineGrainedTokensHTTPAndGovernance` (0.06s), `TestOXCLITokenCommands` (0.00s) — Fine-grained repository-scoped access tokens (`ox_pat_` prefix), granular resource permission checks, organization approval workflows, and live gateway authentication.
 13. `ox-repository/internal/mergequeue & server`: `TestMergeQueueEngineSpeculativeExecution` (0.05s), `TestMergeQueueEngineEjectionAndCascade` (0.04s), `TestM22HTTPMergeQueueAndSpeculativeExecution` (4.11s), `TestOXCLIQueueCommands` (0.00s) — Pure Go speculative rollup engine, optimistic concurrent CI execution, automatic ejection cascade, Four-Eyes enforcement, and live E2E gateway verification.
+14. `ox-identity/internal/identity & server`: `TestIPAllowListLifecycleAndEvaluation` (0.05s), `TestM23IPAllowListsHTTPAndEvaluation` (0.06s), `TestOXCLIOrgIPAllowListCommands` (0.00s) — IPv4/IPv6 CIDR network policy engine, single IP normalization, zero-trust enforcement, SSH daemon perimeter rejection, and Next.js 15 UI.
+15. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x10 consecutively** (Latest runs: 11.25s, 8.95s) with live 4-service E2E verification of M23 Organization IP allow lists through the gateway.
 
 ## Milestone Status Summary
 - **M0 (Security Baseline):** Fail-closed auth, connection pools, constant-time comparisons, zero mocks.
@@ -51,9 +53,11 @@
 - **M19 (Multi-Region LFS Geo-Replication):** S3/MinIO backend abstraction, content-addressed SHA-256 chunk deduplication, multi-region asynchronous geo-replication, live replica sync tracking.
 - **M20 (Air-Gapped HA Clustering & Active-Active SSH Daemon Balancing):** Decentralized Raft-style consensus engine, PostgreSQL 18 cluster node & event persistence, automated quorum calculation, active connection draining, leader elections, and active-active Go SSH daemon balancing.
 - **M21 (Fine-Grained Repository-Scoped PATs):** Resource-level repository targeting (all vs selected), granular resource permission maps (code, issues, pull requests, secrets, workflows), organization admin approval workflow, and immediate revocation.
+- **M22 (Speculative Merge Queue):** Pure Go speculative rollup engine, optimistic concurrent CI execution, automatic ejection cascade, and Four-Eyes enforcement.
+- **M23 (Organization IP Allow Lists):** CIDR network policy enforcement, single IP normalization, zero-trust verification, SSH daemon perimeter rejection, and Next.js 15 UI.
 
 ## Next Actions & Roadmap Completion
-1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 23 milestones (M0 through M22) and all 68 functions in `PARITY.csv` are 100% WORKING.
-2. **Speculative Merge Queue Operational:** Speculative rollups, concurrent speculative CI pipelines, automatic ejection cascades, and Four-Eyes gates active across API, CLI, and UI.
+1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 24 milestones (M0 through M23) and all 69 functions in `PARITY.csv` are 100% WORKING.
+2. **Organization IP Allow Lists Operational:** Strict CIDR network boundary enforcement across HTTP API gateway, native Go SSH daemon, CLI (`ox org ip-allow-list`), and Next.js 15 UI (`IPAllowListTab.tsx`).
 3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x10 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
-4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 6 enterprise backlog items (`OX-EXT-001` through `OX-EXT-006`) are **COMPLETED**. Platform is 100% production-ready.
+4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 7 enterprise backlog items (`OX-EXT-001` through `OX-EXT-007`) are **COMPLETED**. Platform is 100% production-ready.

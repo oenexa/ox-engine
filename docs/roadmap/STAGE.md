@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T09:23:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S22 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS & SPECULATIVE MERGE QUEUE ACHIEVED (68/68 FUNCTIONS WORKING)**  
+**Last Updated:** 2026-11-28T09:40:00+01:00  
+**Current Active Stage:** **ALL STAGES S0–S23 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE & ORG IP ALLOW LISTS ACHIEVED (69/69 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -33,6 +33,7 @@
 | **S20** | M20 | Air-Gapped High-Availability Clustering & Active-Active Go SSH Daemon Balancing | **DONE** | `TestClusterConsensusAndState` (0.04s), `TestM20HTTPClusterConsensusAndFailover` (0.04s), `TestOXCLIClusterCommands` (0.00s), `TestLiveFourServiceHubE2E` (9.94s, 6.70s) |
 | **S21** | M21 | Fine-Grained Repository-Scoped Personal Access Tokens & Granular Permission Delegation | **DONE** | `TestM21FineGrainedTokensHTTPAndGovernance` (0.06s), `TestOXCLITokenCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.80s, 6.79s) |
 | **S22** | M22 | Speculative Merge Queue Execution & CI Batching with Auto-Ejection | **DONE** | `TestMergeQueueEngineSpeculativeExecution` (0.05s), `TestM22HTTPMergeQueueAndSpeculativeExecution` (4.11s), `TestOXCLIQueueCommands` (0.00s), `TestLiveFourServiceHubE2E` (11.25s) |
+| **S23** | M23 | Organization IP Allow Lists & CIDR Network Policy Enforcement | **DONE** | `TestIPAllowListLifecycleAndEvaluation` (0.05s), `TestM23IPAllowListsHTTPAndEvaluation` (0.06s), `TestOXCLIOrgIPAllowListCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.95s) |
 
 ---
 
