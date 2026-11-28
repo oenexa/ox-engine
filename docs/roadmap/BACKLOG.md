@@ -12,5 +12,5 @@ The following capabilities are enterprise expansion candidates proposed for futu
 |---|---|---|---|---|
 | **OX-EXT-001** | Hardware Security Module (HSM) FIPS 140-3 | Native integration with PKCS#11 hardware security modules for commit signing and deploy keys | Post-v1.0 Enterprise | **COMPLETED (S17 / M17)** |
 | **OX-EXT-002** | Multi-Region Git LFS Geo-Replication | S3/GCS/MinIO backend abstraction with cross-region deduplication for global clusters | Post-v1.0 Enterprise | Proposed |
-| **OX-EXT-003** | Automated Secret Revocation Webhooks | Real-time push-protection webhooks alerting secret managers (Vault, AWS Secrets Manager) on commit | Post-v1.0 Enterprise | Proposed |
+| **OX-EXT-003** | Automated Secret Revocation Webhooks | Real-time push-protection webhooks alerting secret managers (Vault, AWS Secrets Manager) on commit | Post-v1.0 Enterprise | **COMPLETED (S18 / M18)** |
 | **OX-EXT-004** | Air-Gapped High-Availability Clustering | Raft-replicated metadata and active-active Go SSH daemon load balancing | Post-v1.0 Enterprise | Proposed |

@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
 **Last Updated:** 2026-11-28T02:04:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S17 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM ACHIEVED (63/63 FUNCTIONS WORKING)**  
+**Current Active Stage:** **ALL STAGES S0–S18 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM & PUSH PROTECTION ACHIEVED (64/64 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -28,6 +28,7 @@
 | **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **DONE** | `TestM15AdminOperationsAuditAndFlags` (0.04s), `TestM15HTTPAdminConsoleAuditFlagsAndBackup` (0.06s) |
 | **S16** | M16 | Permission-aware AI code suggestions with audit trail (advisory only) | **DONE** | `TestM16AssistantLifecycleAndBoundaries` (0.04s), `TestM16HTTPAssistantEndpointsAndBoundary` (0.05s) |
 | **S17** | M17 | Enterprise Hardware Security Module (HSM) FIPS 140-3 & Cryptographic Commit Verification | **DONE** | `TestM17HTTPHSMAndCommitSignatures` (0.16s), `TestHSMEngineSigningAndVerification` (0.00s), `TestOXCLIHSMAndCommitCommands` (0.00s) |
+| **S18** | M18 | Real-Time Git Push Protection & Automated Secret Revocation Webhooks | **DONE** | `TestM18HTTPPushProtectionAndSecretRevocation` (0.18s), `TestPushProtectionEngineBlockingAndBypass` (0.19s), `TestOXCLIPushProtectionCommands` (0.00s) |
 
 ---
 

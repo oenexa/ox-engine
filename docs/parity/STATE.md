@@ -1,27 +1,28 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-28T02:35:00+01:00  
-**Current Phase:** **ALL 18 MILESTONES (M0 through M17) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM ENGINE WORKING**  
+**Last Updated:** 2026-11-28T02:45:00+01:00  
+**Current Phase:** **ALL 19 MILESTONES (M0 through M18) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM & REAL-TIME PUSH PROTECTION WORKING**  
 **Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
-## PARITY.csv Status Counts (63 Tracked Functions)
-- **WORKING:** 63 (`OX-001`..`OX-063`)
+## PARITY.csv Status Counts (64 Tracked Functions)
+- **WORKING:** 64 (`OX-001`..`OX-064`)
 - **PARTIAL:** 0
 - **MOCK:** 0
 - **BROKEN:** 0
 - **MISSING:** 0
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 63 WORKING + 0 PARTIAL + 0 MISSING = 63 rows. 100.0% completion rate.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 64 WORKING + 0 PARTIAL + 0 MISSING = 64 rows. 100.0% completion rate.)*
 
 ## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
 1. `ox-repository/internal/collab`: `TestM7IssueAdvancedLifecycle` -> PASS (0.05s) — Issue templates (`SaveIssueTemplate`, `ListIssueTemplates`, `GetIssueTemplate`), mention regex parser (`ExtractMentions`), assignees and milestone associations, multi-user issue reaction toggles (`ToggleIssueReaction`), issue comment reactions (`ToggleCommentReaction`), and attachment metadata (`SaveIssueAttachment`, `ListIssueAttachments`, `GetIssueAttachment`).
 2. `ox-repository/internal/server`: `TestM7HTTPIssueAdvancedLifecycle` -> PASS (0.06s) — HTTP API endpoints: `GET/POST /api/v1/repos/{name}/issues/templates`, `POST /api/v1/repos/{name}/issues` with assignees/mentions/milestones, `POST /api/v1/repos/{name}/issues/{num}/reactions`, `POST /api/v1/repos/{name}/issues/{num}/comments/{cid}/reactions`, and streaming multipart file upload `POST /attachments` & download `GET /attachments/{id}`.
 3. `ox-engine/cmd/ox`: `TestOXCLIIssuesCommands` -> PASS (0.00s) — Real Go CLI commands `ox issue list`, `ox issue create`, `ox issue template list`, `ox issue template create`, `ox issue react`.
-4. `ox-repository`: Full test suite -> ALL PASS (`internal/collab`, `internal/gitstore`, `internal/repo`, `internal/server`, `internal/ssh`, `internal/hsm`).
-5. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x3 consecutively** (Run 1: 7.42s, Run 2: 6.51s, Run 3: 10.69s) with strictly loopback-isolated `127.0.0.1` binding (`OX_BIND_HOST=127.0.0.1`) preventing Windows Firewall alerts.
+4. `ox-repository`: Full test suite -> ALL PASS (`internal/collab`, `internal/gitstore`, `internal/repo`, `internal/server`, `internal/ssh`, `internal/hsm`, `internal/security`).
+5. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x4 consecutively** (Run 1: 7.42s, Run 2: 6.51s, Run 3: 10.69s, Run 4: 11.56s) with strictly loopback-isolated `127.0.0.1` binding (`OX_BIND_HOST=127.0.0.1`) preventing Windows Firewall alerts.
 6. `ox-repository/internal/hsm & server`: `TestM17HTTPHSMAndCommitSignatures` (0.16s), `TestHSMEngineSigningAndVerification` (0.00s), `TestHSMStoreDatabasePersistence` (0.03s) — Pure native Go FIPS 140-3 cryptographic engine (ECDSA P-256 + SHA-256), platform web-flow commit signing, tamper detection, and PostgreSQL 18 persistence.
-7. `ox-engine/cmd/ox`: `TestOXCLIHSMAndCommitCommands` (0.00s) — CLI commands `ox security hsm status`, `ox repo commit verify`, `ox repo commit sign`.
-8. Cross-repo Law 7 check (`-LiteralPath`, all `.go`/`.ts`/`.tsx`/`.sol` files): `0 files >= 385 lines` across all 11 microservice repositories.
+7. `ox-repository/internal/security & server`: `TestM18HTTPPushProtectionAndSecretRevocation` (0.18s), `TestScannerPatternDetection` (0.00s), `TestPushProtectionEngineBlockingAndBypass` (0.19s) — Inline pre-receive push protection blocking AWS keys, PATs, and private keys, single-use bypass tokens, and automated HMAC-SHA256 revocation webhooks.
+8. `ox-engine/cmd/ox`: `TestOXCLIPushProtectionCommands` (0.00s), `TestOXCLIHSMAndCommitCommands` (0.00s) — CLI commands `ox security push-protection`, `ox security incidents`, `ox security hsm`, `ox repo commit`.
+9. Cross-repo Law 7 check (`-LiteralPath`, all `.go`/`.ts`/`.tsx`/`.sol` files): `0 files >= 385 lines` across all 11 microservice repositories.
 
 ## Milestone Status Summary
 - **M0 (Security Baseline):** Fail-closed auth, connection pools, constant-time comparisons, zero mocks.
@@ -42,9 +43,10 @@
 - **M15 (Admin Console & Backup):** Multi-tenant organization quotas, audit log export, feature flags, DR drills.
 - **M16 (AI Code Assistant):** Advisory-only AI code suggestions, diff security review, strict anti-approval governance barrier.
 - **M17 (Enterprise HSM & Commit Signing):** Pure Go FIPS 140-3 Level 3 cryptographic engine, automated web-flow commit signing, cryptographic signature verification & tamper detection, REST endpoints & ox CLI.
+- **M18 (Push Protection & Secret Revocation):** Inline pre-receive secret scanning, Shannon entropy analysis, audited bypass token protocol, automated HMAC-SHA256 signed revocation webhooks.
 
 ## Next Actions & Roadmap Completion
-1. **Full Roadmap Parity + Enterprise HSM Achieved:** All 18 milestones (M0 through M17) and all 63 functions in `PARITY.csv` are 100% WORKING.
-2. **Commit Signing & FIPS 140-3 Verified:** Live end-to-end cryptographic provenance, web commit signing, signature verification, and tamper detection operational across API, CLI, and UI.
-3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x3 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
-4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** `OX-EXT-001` (HSM FIPS 140-3) COMPLETE. Ready for next enterprise backlog items (`OX-EXT-002` Multi-Region LFS, `OX-EXT-003` Push Secret Webhooks, `OX-EXT-004` High-Availability Clustering) or staging environment deployment (Rule 6 compliant).
+1. **Full Roadmap Parity + Enterprise HSM & Push Protection Achieved:** All 19 milestones (M0 through M18) and all 64 functions in `PARITY.csv` are 100% WORKING.
+2. **Push Protection & Automated Revocation Verified:** Live pre-receive blocking of AWS keys/PATs/private keys, audited bypass tokens, and real-time signed revocation webhook dispatch operational across API, CLI, and UI.
+3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x4 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
+4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** `OX-EXT-001` (HSM FIPS 140-3) and `OX-EXT-003` (Push Secret Revocation) COMPLETE. Ready for next enterprise backlog items (`OX-EXT-002` Multi-Region LFS, `OX-EXT-004` High-Availability Clustering) or staging environment deployment (Rule 6 compliant).

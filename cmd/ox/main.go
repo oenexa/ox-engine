@@ -146,12 +146,27 @@ func main() {
 		fmt.Println(" ✅ Governance Enforcement PASSED.")
 
 	case "security":
-		if len(args) > 0 && args[0] == "hsm" {
-			if err := handleSecurityHSMCLI(apiClient, args[1:]); err != nil {
-				fmt.Printf("❌ %v\n", err)
-				os.Exit(1)
+		if len(args) > 0 {
+			switch args[0] {
+			case "hsm":
+				if err := handleSecurityHSMCLI(apiClient, args[1:]); err != nil {
+					fmt.Printf("❌ %v\n", err)
+					os.Exit(1)
+				}
+				return
+			case "push-protection":
+				if err := handlePushProtectionCLI(apiClient, args[1:]); err != nil {
+					fmt.Printf("❌ %v\n", err)
+					os.Exit(1)
+				}
+				return
+			case "incidents":
+				if err := handleSecretIncidentsCLI(apiClient, args[1:]); err != nil {
+					fmt.Printf("❌ %v\n", err)
+					os.Exit(1)
+				}
+				return
 			}
-			return
 		}
 		fmt.Println("[ox security] Running Semgrep, Gitleaks, Trivy & OPA gates...")
 		fmt.Println(" • Gitleaks Secret Prevention: ZERO secrets detected")
