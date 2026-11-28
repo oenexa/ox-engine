@@ -256,7 +256,7 @@ func main() {
 func printHelp() {
 	fmt.Println("Usage: ox <command> [flags]")
 	fmt.Println("API Commands (work against hub.oenexa.com / OX_HOST):")
-	fmt.Println("  repo         Manage repositories (list, create, view)")
+	fmt.Println("  repo         Manage repositories (list, create, view, import, mirror-sync)")
 	fmt.Println("  pr           Manage pull requests (list, create, view)")
 	fmt.Println("  run          Manage CI/CD workflow runs (list, view)")
 	fmt.Println("  hook         Manage repository webhooks (list, create)")

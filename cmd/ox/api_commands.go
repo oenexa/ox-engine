@@ -80,8 +80,48 @@ func handleRepoCLI(client *APIClient, args []string) error {
 		fmt.Printf("Branch:      %v\n", r["default_branch"])
 		return nil
 
+	case "import":
+		if len(args) < 3 {
+			return fmt.Errorf("usage: ox repo import <name> <remote_url> [--mirror] [--desc=\"...\"]")
+		}
+		name := args[1]
+		remoteURL := args[2]
+		isMirror := false
+		desc := ""
+		for _, a := range args[3:] {
+			if a == "--mirror" {
+				isMirror = true
+			} else if strings.HasPrefix(a, "--desc=") {
+				desc = strings.TrimPrefix(a, "--desc=")
+			}
+		}
+		payload := map[string]interface{}{
+			"name":        name,
+			"clone_addr":  remoteURL,
+			"is_mirror":   isMirror,
+			"description": desc,
+		}
+		_, _, err := client.Request("POST", "/api/v1/repos/import", payload)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("✓ Imported repository %s from %s (mirror: %v)\n", name, remoteURL, isMirror)
+		return nil
+
+	case "mirror-sync":
+		if len(args) < 2 {
+			return fmt.Errorf("usage: ox repo mirror-sync <name>")
+		}
+		name := args[1]
+		_, _, err := client.Request("POST", fmt.Sprintf("/api/v1/repos/%s/mirror/sync", name), nil)
+		if err != nil {
+			return err
+		}
+		fmt.Printf("✓ Synchronized mirror repository %s\n", name)
+		return nil
+
 	default:
-		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view)", sub)
+		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync)", sub)
 	}
 }
 

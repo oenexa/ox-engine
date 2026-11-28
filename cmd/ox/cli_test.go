@@ -31,6 +31,16 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 		})
 	})
 
+	mux.HandleFunc("POST /api/v1/repos/import", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusCreated)
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{"status": "imported"})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos/{name}/mirror/sync", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{"status": "SYNCED"})
+	})
+
 	mux.HandleFunc("GET /api/v1/repos/{name}", func(w http.ResponseWriter, r *http.Request) {
 		name := r.PathValue("name")
 		w.Header().Set("Content-Type", "application/json")
@@ -241,6 +251,12 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 	}
 	if err := handleRepoCLI(client, []string{"view", "new-service"}); err != nil {
 		t.Fatalf("ox repo view failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"import", "imported-repo", "https://github.com/oenexa/core.git", "--mirror"}); err != nil {
+		t.Fatalf("ox repo import failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"mirror-sync", "imported-repo"}); err != nil {
+		t.Fatalf("ox repo mirror-sync failed: %v", err)
 	}
 
 	// 2. PR CLI tests

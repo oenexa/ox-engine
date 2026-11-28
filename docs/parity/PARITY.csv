@@ -19,7 +19,7 @@ OX-017,M1-IAM,User profiles / Organizations / Teams REST & UI,WORKING,P1,OX-007,
 OX-018,M1-IAM,Nested repo/org roles (Read Triage Write Maintain Admin) & custom roles,WORKING,P0,OX-017,TC-M1-10,ox-identity/internal/identity/m1_integration_test.go
 OX-019,M2-Repos,Create repository (README/LICENSE/.gitignore/ox.yaml) persisted to PG,WORKING,P0,OX-001,TC-M2-01,ox-repository/internal/repo/m2_integration_test.go
 OX-020,M2-Repos,Repository visibility (public/private/internal) enforcement across UI/API/Git,WORKING,P0,OX-018,TC-M2-02,ox-repository/internal/repo/m2_integration_test.go
-OX-021,M2-Repos,Import / Mirror external repository,MISSING,P2,OX-019,TC-M2-03,-
+OX-021,M2-Repos,Import / Mirror external repository,WORKING,P2,OX-019,TC-M2-03,ox-repository/internal/server/m2_mirror_http_test.go
 OX-022,M2-Repos,Fork & upstream sync,WORKING,P1,OX-019,TC-M2-04,ox-repository/internal/repo/m2_integration_test.go
 OX-023,M2-Repos,Template repositories / Rename / Transfer / Archive / Soft-Delete & Restore,WORKING,P1,OX-019,TC-M2-05,ox-repository/internal/repo/m2_integration_test.go
 OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,WORKING,P1,OX-019,TC-M2-06,ox-repository/internal/repo/m2_integration_test.go

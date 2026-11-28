@@ -1,8 +1,8 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T01:32:00+01:00  
-**Current Active Stage:** **S16 (M16 — Assistant Features: COMPLETE)**  
-**Active Git Branch:** `feat/m16-assistant-features` across core microservices repos
+**Last Updated:** 2026-11-28T01:42:00+01:00  
+**Current Active Stage:** **S2/M2 Update (OX-021: Import / Mirror External Repository: COMPLETE)**  
+**Active Git Branch:** `feat/m2-repo-import-mirror` across core microservices repos
 
 ---
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | **S0** | M0 | Security hardening, inventory, mock audit, fail-closed auth, connection pools | **DONE** | Live DB/Redis connection pools, fail-closed 401 on write/push |
 | **S1** | M1 | Identity: WebAuthn, OAuth 2.1 PKCE, 5-tier RBAC/ABAC, GPG, recovery codes | **DONE** | Permission matrix passes, ECDSA P-256 passkey verification |
-| **S2** | M2 | Repositories: create, fork, settings, topics, deploy keys, visibility | **DONE** | Empty bare install; only authenticated user actions create repos |
+| **S2** | M2 | Repositories: create, import/mirror, fork, settings, topics, deploy keys, visibility | **DONE** | `TestM2GitMirrorAndImportLifecycle` (1.05s), `TestM2HTTPImportAndMirrorLifecycle` (1.24s), empty bare install |
 | **S3** | M3 | Git transport over HTTPS and Native Go SSH, protocol v2, hooks | **DONE** | Real clone, fetch, push, protocol v2, Ed25519 host key auth |
 | **S4** | M4 | Code browsing: git blame porcelain, tree, raw blobs, archive zip/tar.gz | **DONE** | Output bit-for-bit matches Git CLI; streaming archives pass |
 | **S5** | M6 Core | Branch protection rulesets, force push block, Four-Eyes separation | **DONE** | Cannot bypass through web, API, or Git push |
@@ -33,5 +33,5 @@
 ## Active Gate Verification Rules (Section 4 Strict Gating)
 1. Every function in the active stage works through UI and API (and CLI or Git client where relevant).
 2. Zero mocks, zero stubs, zero hardcoded fixtures in production execution paths.
-3. Unit, integration, and full live 4-service E2E integration test suite pass consecutively.
+3. Unit, integration, and full live 4-service E2E integration test suite pass consecutively with loopback isolation (`127.0.0.1`).
 4. Strictly zero files >= 385 lines of code (Law 7).
