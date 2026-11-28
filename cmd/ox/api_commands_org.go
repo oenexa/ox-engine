@@ -36,6 +36,8 @@ func handleOrgCLI(client *APIClient, args []string) error {
 	switch sub {
 	case "ip-allow-list", "ip":
 		return handleIPAllowListCLI(client, args[1:])
+	case "scim":
+		return handleSCIMCLI(client, args[1:])
 	default:
 		return fmt.Errorf("unknown org sub-command: %s", sub)
 	}

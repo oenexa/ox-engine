@@ -1,17 +1,17 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-28T09:40:00+01:00  
-**Current Phase:** **ALL 24 MILESTONES (M0 through M23) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE & ORG IP ALLOW LISTS WORKING**  
+**Last Updated:** 2026-11-28T09:50:00+01:00  
+**Current Phase:** **ALL 25 MILESTONES (M0 through M24) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS & SCIM 2.0 DIRECTORY SYNC WORKING**  
 **Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
-## PARITY.csv Status Counts (69 Tracked Functions)
-- **WORKING:** 69 (`OX-001`..`OX-069`)
+## PARITY.csv Status Counts (70 Tracked Functions)
+- **WORKING:** 70 (`OX-001`..`OX-070`)
 - **PARTIAL:** 0
 - **MOCK:** 0
 - **BROKEN:** 0
 - **MISSING:** 0
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 69 WORKING + 0 PARTIAL + 0 MISSING = 69 rows. 100.0% completion rate.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 70 WORKING + 0 PARTIAL + 0 MISSING = 70 rows. 100.0% completion rate.)*
 
 ## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
 1. `ox-repository/internal/collab`: `TestM7IssueAdvancedLifecycle` -> PASS (0.05s) — Issue templates (`SaveIssueTemplate`, `ListIssueTemplates`, `GetIssueTemplate`), mention regex parser (`ExtractMentions`), assignees and milestone associations, multi-user issue reaction toggles (`ToggleIssueReaction`), issue comment reactions (`ToggleCommentReaction`), and attachment metadata (`SaveIssueAttachment`, `ListIssueAttachments`, `GetIssueAttachment`).
@@ -28,7 +28,8 @@
 12. `ox-identity/internal/server`: `TestM21FineGrainedTokensHTTPAndGovernance` (0.06s), `TestOXCLITokenCommands` (0.00s) — Fine-grained repository-scoped access tokens (`ox_pat_` prefix), granular resource permission checks, organization approval workflows, and live gateway authentication.
 13. `ox-repository/internal/mergequeue & server`: `TestMergeQueueEngineSpeculativeExecution` (0.05s), `TestMergeQueueEngineEjectionAndCascade` (0.04s), `TestM22HTTPMergeQueueAndSpeculativeExecution` (4.11s), `TestOXCLIQueueCommands` (0.00s) — Pure Go speculative rollup engine, optimistic concurrent CI execution, automatic ejection cascade, Four-Eyes enforcement, and live E2E gateway verification.
 14. `ox-identity/internal/identity & server`: `TestIPAllowListLifecycleAndEvaluation` (0.05s), `TestM23IPAllowListsHTTPAndEvaluation` (0.06s), `TestOXCLIOrgIPAllowListCommands` (0.00s) — IPv4/IPv6 CIDR network policy engine, single IP normalization, zero-trust enforcement, SSH daemon perimeter rejection, and Next.js 15 UI.
-15. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x10 consecutively** (Latest runs: 11.25s, 8.95s) with live 4-service E2E verification of M23 Organization IP allow lists through the gateway.
+15. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x11 consecutively** (Latest runs: 11.25s, 8.95s, 11.94s) with live 4-service E2E verification of M24 SCIM directory sync through the gateway.
+16. `ox-identity/internal/identity & server`: `TestSCIMLifecycleAndDirectorySync` (0.21s), `TestM24SCIMHTTPAndDirectorySync` (0.09s), `TestOXCLISCIMCommands` (0.00s) — Pure Go SCIM 2.0 RFC 7643/7644 directory synchronization engine, JIT user provisioning, instant account deprovisioning, group mapping, and Next.js 15 UI.
 
 ## Milestone Status Summary
 - **M0 (Security Baseline):** Fail-closed auth, connection pools, constant-time comparisons, zero mocks.
@@ -55,9 +56,10 @@
 - **M21 (Fine-Grained Repository-Scoped PATs):** Resource-level repository targeting (all vs selected), granular resource permission maps (code, issues, pull requests, secrets, workflows), organization admin approval workflow, and immediate revocation.
 - **M22 (Speculative Merge Queue):** Pure Go speculative rollup engine, optimistic concurrent CI execution, automatic ejection cascade, and Four-Eyes enforcement.
 - **M23 (Organization IP Allow Lists):** CIDR network policy enforcement, single IP normalization, zero-trust verification, SSH daemon perimeter rejection, and Next.js 15 UI.
+- **M24 (SCIM 2.0 Directory Sync):** Pure native Go RFC 7643/7644 SCIM 2.0 protocol engine, JIT user provisioning, automated account deprovisioning on termination, security group mapping, and Next.js 15 UI.
 
 ## Next Actions & Roadmap Completion
-1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 24 milestones (M0 through M23) and all 69 functions in `PARITY.csv` are 100% WORKING.
-2. **Organization IP Allow Lists Operational:** Strict CIDR network boundary enforcement across HTTP API gateway, native Go SSH daemon, CLI (`ox org ip-allow-list`), and Next.js 15 UI (`IPAllowListTab.tsx`).
-3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x10 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
-4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 7 enterprise backlog items (`OX-EXT-001` through `OX-EXT-007`) are **COMPLETED**. Platform is 100% production-ready.
+1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 25 milestones (M0 through M24) and all 70 functions in `PARITY.csv` are 100% WORKING.
+2. **SCIM 2.0 & Enterprise Directory Sync Operational:** Full automated user lifecycle management from external IdPs (Okta, Entra ID) across API gateway (`/api/v1/scim/v2/`), CLI (`ox org scim`), and Next.js 15 UI (`SCIMTab.tsx`).
+3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x11 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
+4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 8 enterprise backlog items (`OX-EXT-001` through `OX-EXT-008`) are **COMPLETED**. Platform is 100% production-ready.

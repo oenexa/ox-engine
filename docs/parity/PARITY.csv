@@ -68,3 +68,4 @@ OX-066,M20-Cluster,Air-Gapped High-Availability (HA) Clustering & Active-Active 
 OX-067,M21-Identity,Fine-Grained Repository-Scoped Personal Access Tokens & Granular Permission Delegation,WORKING,P1,OX-007,TC-M21-01,ox-identity/internal/server/m21_fine_grained_http_test.go
 OX-068,M22-Queue,Speculative Merge Queue Execution & CI Batching with Auto-Ejection,WORKING,P1,OX-005,TC-M22-01,ox-repository/internal/server/m22_merge_queue_http_test.go
 OX-069,M23-Security,Organization IP Allow Lists & CIDR Network Policy Enforcement,WORKING,P1,OX-001,TC-M23-01,ox-identity/internal/server/m23_ip_allow_lists_http_test.go
+OX-070,M24-Identity,SCIM 2.0 & Enterprise Directory Synchronization with Automated Deprovisioning,WORKING,P1,OX-001,TC-M24-01,ox-identity/internal/server/m24_scim_http_test.go
