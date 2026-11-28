@@ -1,8 +1,8 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T01:16:00+01:00  
-**Current Active Stage:** **S15 (M15 — Administration & Operations: Admin console, audit log search/export, feature flags, backup & tested restore drills)**  
-**Active Git Branch:** `feat/m12-wiki-pages` across core microservices repos
+**Last Updated:** 2026-11-28T01:23:00+01:00  
+**Current Active Stage:** **S16 (M16 — Assistant Features: Permission-aware AI code suggestions, advisory only, zero auto-approval)**  
+**Active Git Branch:** `feat/m15-admin-operations` across core microservices repos
 
 ---
 
@@ -25,8 +25,8 @@
 | **S12** | M11 | Permission-filtered search, notifications feed, unread filter | **DONE** | Private repos and issues strictly invisible to unauthorized users |
 | **S13** | M13 | OpenAPI 3.1, GraphQL query engine, signed webhooks with retry, `ox` CLI | **DONE** | `TestM13WebhooksLifecycleAndDispatch`, `TestM13HTTPWebhooksOpenAPIAndGraphQL`, `TestOXCLICommandsAgainstAPI` |
 | **S14** | M12 | Git-backed Wiki (`.wiki.git`), static pages with custom domains & TLS, snippets | **DONE** | `TestWikiGitLifecycleAndEdits` (2.24s), `TestM12PagesAndSnippetsLifecycle` (0.04s), `TestM12HTTPWikiPagesAndSnippets` (0.92s) |
-| **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **IN PROGRESS** | Acceptance tests for Admin console, audit log export, feature flags |
-| **S16** | M16 | Permission-aware AI code suggestions with audit trail | **LOCKED** | Pending completion of S15 |
+| **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **DONE** | `TestM15AdminOperationsAuditAndFlags` (0.04s), `TestM15HTTPAdminConsoleAuditFlagsAndBackup` (0.06s) |
+| **S16** | M16 | Permission-aware AI code suggestions with audit trail (advisory only) | **IN PROGRESS** | Acceptance tests for AI suggestion engine, advisory boundary, and audit trail |
 
 ---
 

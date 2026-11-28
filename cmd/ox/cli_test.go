@@ -158,6 +158,40 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 		})
 	})
 
+	mux.HandleFunc("GET /api/v1/admin/feature-flags", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"key": "fast_merge", "enabled": true, "percentage": 100, "description": "Fast merge queue"},
+		})
+	})
+
+	mux.HandleFunc("PUT /api/v1/admin/feature-flags/{key}", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{"status": "updated"})
+	})
+
+	mux.HandleFunc("GET /api/v1/admin/audit-logs", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"created_at": "2026-11-28T01:00:00Z", "actor_id": "admin-1", "action": "repo.create", "target_type": "repo", "target_id": "ox-core"},
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/admin/quotas/{scope_type}/{scope_id}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"scope_type": r.PathValue("scope_type"), "scope_id": r.PathValue("scope_id"),
+			"max_repos": 100, "max_storage_mb": 10240, "max_runners": 10,
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/admin/maintenance/backup-drill", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"backup_id": "bkp-test-1", "integrity_hash": "a1b2c3d4e5f60718", "verified": true, "total_repos": 5, "total_logs": 20,
+		})
+	})
+
 	ts := httptest.NewServer(mux)
 	defer ts.Close()
 
@@ -219,5 +253,22 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 	}
 	if err := handleSnippetCLI(client, []string{"view", "snip-101"}); err != nil {
 		t.Fatalf("ox snippet view failed: %v", err)
+	}
+
+	// 7. Admin CLI tests
+	if err := handleAdminCLI(client, []string{"flag", "list"}); err != nil {
+		t.Fatalf("ox admin flag list failed: %v", err)
+	}
+	if err := handleAdminCLI(client, []string{"flag", "set", "fast_merge", "--enabled=true", "--pct=100"}); err != nil {
+		t.Fatalf("ox admin flag set failed: %v", err)
+	}
+	if err := handleAdminCLI(client, []string{"audit"}); err != nil {
+		t.Fatalf("ox admin audit failed: %v", err)
+	}
+	if err := handleAdminCLI(client, []string{"quota", "get", "org", "fintech"}); err != nil {
+		t.Fatalf("ox admin quota get failed: %v", err)
+	}
+	if err := handleAdminCLI(client, []string{"backup"}); err != nil {
+		t.Fatalf("ox admin backup failed: %v", err)
 	}
 }
