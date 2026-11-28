@@ -70,3 +70,4 @@ OX-068,M22-Queue,Speculative Merge Queue Execution & CI Batching with Auto-Eject
 OX-069,M23-Security,Organization IP Allow Lists & CIDR Network Policy Enforcement,WORKING,P1,OX-001,TC-M23-01,ox-identity/internal/server/m23_ip_allow_lists_http_test.go
 OX-070,M24-Identity,SCIM 2.0 & Enterprise Directory Synchronization with Automated Deprovisioning,WORKING,P1,OX-001,TC-M24-01,ox-identity/internal/server/m24_scim_http_test.go
 OX-071,M25-Audit,Real-Time Enterprise Audit Log Streaming to SIEMs with HMAC-SHA256 Signatures,WORKING,P1,OX-006,TC-M25-01,ox-identity/internal/server/m25_audit_stream_http_test.go
+OX-072,M26-Rulesets,Enterprise Custom Ruleset Policies with Dry-Run Evaluation & Path Gating,WORKING,P1,OX-027,TC-M26-01,ox-repository/internal/server/m26_rulesets_http_test.go

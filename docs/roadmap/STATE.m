@@ -1,17 +1,17 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-28T10:00:00+01:00  
-**Current Phase:** **ALL 26 MILESTONES (M0 through M25) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC & AUDIT LOG STREAMING WORKING**  
+**Last Updated:** 2026-11-28T11:00:00+01:00  
+**Current Phase:** **ALL 27 MILESTONES (M0 through M26) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING & CUSTOM RULESET POLICIES WORKING**  
 **Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
-## PARITY.csv Status Counts (71 Tracked Functions)
-- **WORKING:** 71 (`OX-001`..`OX-071`)
+## PARITY.csv Status Counts (72 Tracked Functions)
+- **WORKING:** 72 (`OX-001`..`OX-072`)
 - **PARTIAL:** 0
 - **MOCK:** 0
 - **BROKEN:** 0
 - **MISSING:** 0
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 71 WORKING + 0 PARTIAL + 0 MISSING = 71 rows. 100.0% completion rate.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 72 WORKING + 0 PARTIAL + 0 MISSING = 72 rows. 100.0% completion rate.)*
 
 ## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
 1. `ox-repository/internal/collab`: `TestM7IssueAdvancedLifecycle` -> PASS (0.05s) — Issue templates (`SaveIssueTemplate`, `ListIssueTemplates`, `GetIssueTemplate`), mention regex parser (`ExtractMentions`), assignees and milestone associations, multi-user issue reaction toggles (`ToggleIssueReaction`), issue comment reactions (`ToggleCommentReaction`), and attachment metadata (`SaveIssueAttachment`, `ListIssueAttachments`, `GetIssueAttachment`).
@@ -31,6 +31,7 @@
 15. `ox-api`: `TestLiveFourServiceHubE2E` -> PASS **x12 consecutively** (Latest runs: 8.95s, 11.94s, 14.89s) with live 4-service E2E verification of M25 real-time audit streaming through the gateway.
 16. `ox-identity/internal/identity & server`: `TestSCIMLifecycleAndDirectorySync` (0.21s), `TestM24SCIMHTTPAndDirectorySync` (0.09s), `TestOXCLISCIMCommands` (0.00s) — Pure Go SCIM 2.0 RFC 7643/7644 directory synchronization engine, JIT user provisioning, instant account deprovisioning, group mapping, and Next.js 15 UI.
 17. `ox-identity/internal/auditstream & server`: `TestAuditStreamDispatchAndHMACSignature` (0.00s), `TestM25AuditStreamsHTTPAndDispatch` (0.07s), `TestOXCLIAuditStreamCommands` (0.00s) — Real-time enterprise audit log streaming engine to SIEMs (Splunk, Datadog, Webhooks), RFC 8785 canonical JSON, HMAC-SHA256 signatures, delivery tracking, and Next.js 15 UI.
+18. `ox-repository/internal/rulesets & server`: `TestRulesetEngineEvaluationLogic` (0.00s), `TestRulesetStoreLifecycle` (0.04s), `TestM26HTTPRulesetsAndEvaluation` (0.04s), `TestOXCLIRulesetCommands` (0.00s), `TestLiveFourServiceHubE2E` (13.70s) — Custom ruleset policies, regex commit messages, author email domain matching, restricted file path gating, dry-run simulation mode (`evaluate`) with non-blocking warnings and PostgreSQL 18 audit evaluation tracking, active blocking mode, and Next.js 15 UI `RulesetsTab.tsx`.
 
 ## Milestone Status Summary
 - **M0 (Security Baseline):** Fail-closed auth, connection pools, constant-time comparisons, zero mocks.
