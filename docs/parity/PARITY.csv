@@ -63,3 +63,4 @@ OX-061,M15-Obs,Real Prometheus/Loki/Tempo telemetry (replace hardcoded metrics=4
 OX-062,M16-AI,Permission-aware AI code suggestions (never able to approve or merge) with audit logs,WORKING,P2,OX-041,TC-M16-01,ox-repository/internal/server/m16_assistant_http_test.go
 OX-063,M17-Security,Hardware Security Module (HSM) FIPS 140-3 & Cryptographic Commit Verification,WORKING,P1,OX-027,TC-M17-01,ox-repository/internal/server/m17_hsm_http_test.go
 OX-064,M18-Security,Real-Time Git Push Protection & Automated Secret Revocation Webhooks,WORKING,P1,OX-056,TC-M18-01,ox-repository/internal/server/m18_push_protection_http_test.go
+OX-065,M19-Storage,Multi-Region Git LFS Geo-Replication & Multi-Backend Storage Engine,WORKING,P1,OX-025,TC-M19-01,ox-repository/internal/server/m19_lfs_storage_http_test.go
