@@ -15,3 +15,4 @@ The following capabilities are enterprise expansion candidates proposed for futu
 | **OX-EXT-003** | Automated Secret Revocation Webhooks | Real-time push-protection webhooks alerting secret managers (Vault, AWS Secrets Manager) on commit | Post-v1.0 Enterprise | **COMPLETED (S18 / M18)** |
 | **OX-EXT-004** | Air-Gapped High-Availability Clustering | Raft-replicated metadata and active-active Go SSH daemon load balancing | Post-v1.0 Enterprise | **COMPLETED (S20 / M20)** |
 | **OX-EXT-005** | Fine-Grained Personal Access Tokens | Resource-level repository targeting, granular permission maps, and organization approvals | Post-v1.0 Enterprise | **COMPLETED (S21 / M21)** |
+| **OX-EXT-006** | Speculative Merge Queue Execution | Speculative rollups, optimistic concurrent CI execution, and automated ejection cascades | Post-v1.0 Enterprise | **COMPLETED (S22 / M22)** |

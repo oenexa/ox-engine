@@ -139,10 +139,13 @@ func handleRepoCLI(client *APIClient, args []string) error {
 
 func handlePRCLI(client *APIClient, args []string) error {
 	if len(args) == 0 {
-		return fmt.Errorf("usage: ox pr <list|create|view> [flags]")
+		return fmt.Errorf("usage: ox pr <list|create|view|queue|enqueue|dequeue> [flags]")
 	}
 	sub := args[0]
 	switch sub {
+	case "queue", "enqueue", "dequeue", "queue-ci":
+		return handlePRQueueCLI(client, args)
+
 	case "list":
 		if len(args) < 2 {
 			return fmt.Errorf("usage: ox pr list <repo>")
