@@ -1,8 +1,8 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T01:23:00+01:00  
-**Current Active Stage:** **S16 (M16 — Assistant Features: Permission-aware AI code suggestions, advisory only, zero auto-approval)**  
-**Active Git Branch:** `feat/m15-admin-operations` across core microservices repos
+**Last Updated:** 2026-11-28T01:32:00+01:00  
+**Current Active Stage:** **S16 (M16 — Assistant Features: COMPLETE)**  
+**Active Git Branch:** `feat/m16-assistant-features` across core microservices repos
 
 ---
 
@@ -26,7 +26,7 @@
 | **S13** | M13 | OpenAPI 3.1, GraphQL query engine, signed webhooks with retry, `ox` CLI | **DONE** | `TestM13WebhooksLifecycleAndDispatch`, `TestM13HTTPWebhooksOpenAPIAndGraphQL`, `TestOXCLICommandsAgainstAPI` |
 | **S14** | M12 | Git-backed Wiki (`.wiki.git`), static pages with custom domains & TLS, snippets | **DONE** | `TestWikiGitLifecycleAndEdits` (2.24s), `TestM12PagesAndSnippetsLifecycle` (0.04s), `TestM12HTTPWikiPagesAndSnippets` (0.92s) |
 | **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **DONE** | `TestM15AdminOperationsAuditAndFlags` (0.04s), `TestM15HTTPAdminConsoleAuditFlagsAndBackup` (0.06s) |
-| **S16** | M16 | Permission-aware AI code suggestions with audit trail (advisory only) | **IN PROGRESS** | Acceptance tests for AI suggestion engine, advisory boundary, and audit trail |
+| **S16** | M16 | Permission-aware AI code suggestions with audit trail (advisory only) | **DONE** | `TestM16AssistantLifecycleAndBoundaries` (0.04s), `TestM16HTTPAssistantEndpointsAndBoundary` (0.05s) |
 
 ---
 

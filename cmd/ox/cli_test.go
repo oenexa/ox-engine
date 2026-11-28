@@ -192,6 +192,37 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 		})
 	})
 
+	mux.HandleFunc("POST /api/v1/repos/{name}/assistant/review", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"advisory_notice": "AI code review is advisory only. Autonomous approvals and merges are strictly prohibited by governance policy.",
+			"suggestions": []map[string]interface{}{
+				{"file_path": "main.go", "line_number": 10, "suggestion_type": "SECURITY", "content": "[AI Advisory] Hardcoded credential"},
+			},
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos/{name}/assistant/explain", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"explanation": "[AI Advisory] Code complies with Law 7.", "law7_lines": 15, "law7_compliant": true,
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos/{name}/assistant/suggest", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"id": "sug-101", "content": "[AI Advisory] Check error return",
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}/assistant/suggestions", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"id": "sug-101", "file_path": "main.go", "line_number": 10, "suggestion_type": "CODE_REVIEW", "content": "[AI Advisory] Check error return"},
+		})
+	})
+
 	ts := httptest.NewServer(mux)
 	defer ts.Close()
 
@@ -270,5 +301,19 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 	}
 	if err := handleAdminCLI(client, []string{"backup"}); err != nil {
 		t.Fatalf("ox admin backup failed: %v", err)
+	}
+
+	// 8. Assistant CLI tests
+	if err := handleAssistantCLI(client, []string{"review", "ox-core", "1"}); err != nil {
+		t.Fatalf("ox assistant review failed: %v", err)
+	}
+	if err := handleAssistantCLI(client, []string{"explain", "ox-core", "package main\nfunc main() {}"}); err != nil {
+		t.Fatalf("ox assistant explain failed: %v", err)
+	}
+	if err := handleAssistantCLI(client, []string{"suggest", "ox-core", "main.go", "--line=10", "--type=SECURITY", "--content=Audit check"}); err != nil {
+		t.Fatalf("ox assistant suggest failed: %v", err)
+	}
+	if err := handleAssistantCLI(client, []string{"list", "ox-core"}); err != nil {
+		t.Fatalf("ox assistant list failed: %v", err)
 	}
 }

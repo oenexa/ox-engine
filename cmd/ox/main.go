@@ -82,6 +82,12 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "assistant":
+		if err := handleAssistantCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
 	case "status":
 		fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 		fmt.Println("OX ENGINE STATUS: OPERATIONAL")
@@ -257,6 +263,7 @@ func printHelp() {
 	fmt.Println("  wiki         Manage repository wiki documentation (list, view)")
 	fmt.Println("  snippet      Manage multi-file code snippets (list, view)")
 	fmt.Println("  admin        Site administration (flag, audit, quota, backup)")
+	fmt.Println("  assistant    AI Advisory Assistant (review, explain, suggest, list)")
 	fmt.Println("  version      Display CLI version")
 	fmt.Println("\nEngine & Governance Commands:")
 	fmt.Println("  validate     Run code quality, linting & Law 7 line checks")
