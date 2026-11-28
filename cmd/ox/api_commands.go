@@ -120,8 +120,17 @@ func handleRepoCLI(client *APIClient, args []string) error {
 		fmt.Printf("✓ Synchronized mirror repository %s\n", name)
 		return nil
 
+	case "collaborator":
+		return handleRepoCollaboratorCLI(client, args[1:])
+
+	case "lfs":
+		return handleRepoLFSCLI(client, args[1:])
+
+	case "storage":
+		return handleRepoStorageCLI(client, args[1:])
+
 	default:
-		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync)", sub)
+		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync, collaborator, lfs, storage)", sub)
 	}
 }
 

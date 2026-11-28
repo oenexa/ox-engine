@@ -41,6 +41,27 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 		_ = json.NewEncoder(w).Encode(map[string]interface{}{"status": "SYNCED"})
 	})
 
+	mux.HandleFunc("GET /api/v1/repos/{name}/collaborators", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{{"user_id": "alice", "permission": "write", "created_at": "2026-11-28"}})
+	})
+	mux.HandleFunc("PUT /api/v1/repos/{name}/collaborators/{user}", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "added"})
+	})
+	mux.HandleFunc("DELETE /api/v1/repos/{name}/collaborators/{user}", func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusOK)
+		_ = json.NewEncoder(w).Encode(map[string]string{"status": "removed"})
+	})
+	mux.HandleFunc("GET /api/v1/repos/{name}/info/lfs/objects", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{{"oid": "abc123456789", "size_bytes": 1024}})
+	})
+	mux.HandleFunc("GET /api/v1/repos/{name}/storage", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{"total_bytes": 1048576, "lfs_bytes": 524288, "max_storage_mb": 1024, "percent_used": "0.10%"})
+	})
+
 	mux.HandleFunc("GET /api/v1/repos/{name}", func(w http.ResponseWriter, r *http.Request) {
 		name := r.PathValue("name")
 		w.Header().Set("Content-Type", "application/json")
@@ -257,6 +278,21 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 	}
 	if err := handleRepoCLI(client, []string{"mirror-sync", "imported-repo"}); err != nil {
 		t.Fatalf("ox repo mirror-sync failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"collaborator", "list", "imported-repo"}); err != nil {
+		t.Fatalf("ox repo collaborator list failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"collaborator", "add", "imported-repo", "bob", "--perm=admin"}); err != nil {
+		t.Fatalf("ox repo collaborator add failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"collaborator", "remove", "imported-repo", "bob"}); err != nil {
+		t.Fatalf("ox repo collaborator remove failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"lfs", "list", "imported-repo"}); err != nil {
+		t.Fatalf("ox repo lfs list failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"storage", "imported-repo"}); err != nil {
+		t.Fatalf("ox repo storage failed: %v", err)
 	}
 
 	// 2. PR CLI tests

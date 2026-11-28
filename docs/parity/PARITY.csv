@@ -23,7 +23,7 @@ OX-021,M2-Repos,Import / Mirror external repository,WORKING,P2,OX-019,TC-M2-03,o
 OX-022,M2-Repos,Fork & upstream sync,WORKING,P1,OX-019,TC-M2-04,ox-repository/internal/repo/m2_integration_test.go
 OX-023,M2-Repos,Template repositories / Rename / Transfer / Archive / Soft-Delete & Restore,WORKING,P1,OX-019,TC-M2-05,ox-repository/internal/repo/m2_integration_test.go
 OX-024,M2-Repos,Topics / Star / Watch persisted per user in PostgreSQL,WORKING,P1,OX-019,TC-M2-06,ox-repository/internal/repo/m2_integration_test.go
-OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,PARTIAL,P2,OX-020,TC-M2-07,ox-repository/internal/repo/m2_integration_test.go
+OX-025,M2-Repos,Collaborators / Deploy keys / Storage quotas / Git LFS,WORKING,P2,OX-020,TC-M2-07,ox-repository/internal/server/m2_collaborators_lfs_http_test.go
 OX-026,M3-Git,Real bare repositories & Smart HTTP clone/fetch,WORKING,P0,None,TC-M3-01,ox-api/testing/e2e_live_test.go
 OX-027,M3-Git,Authenticated Smart HTTP push & Git protocol v2,WORKING,P0,OX-015,TC-M3-02,ox-api/testing/e2e_live_test.go
 OX-028,M3-Git,SSH key-based Git clone/fetch/push server (custom SSHd or authorized_keys force-command),WORKING,P0,OX-014,TC-M3-03,ox-repository/internal/ssh/ssh_test.go
