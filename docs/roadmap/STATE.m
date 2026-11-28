@@ -60,9 +60,11 @@
 - **M23 (Organization IP Allow Lists):** CIDR network policy enforcement, single IP normalization, zero-trust verification, SSH daemon perimeter rejection, and Next.js 15 UI.
 - **M24 (SCIM 2.0 Directory Sync):** Pure native Go RFC 7643/7644 SCIM 2.0 protocol engine, JIT user provisioning, automated account deprovisioning on termination, security group mapping, and Next.js 15 UI.
 - **M25 (Real-Time Audit Log Streaming):** Real-time streaming of RFC 8785 audit events with HMAC-SHA256 signatures to SIEMs (Splunk, Datadog, Webhooks), delivery telemetry, and Next.js 15 UI.
+- **M26 (Custom Ruleset Policies with Dry-Run Evaluation):** Multi-constraint commit message regex, author email domain matching, restricted file path gating, force push block, signed commits, dry-run simulation mode (`evaluate`) with non-blocking warnings and PostgreSQL 18 audit evaluation tracking, active blocking mode, and Next.js 15 UI `RulesetsTab.tsx`.
+- **M27 (Enterprise SAML 2.0 Single Sign-On):** Pure native Go SAML 2.0 XML assertion validation, RSA-SHA256 signature verification, dynamic SP metadata endpoint, Just-In-Time (JIT) account provisioning, organization SSO enforcement policies, Next.js 15 UI `SAMLTab.tsx`, `ox` CLI, and live Gateway E2E verification.
 
 ## Next Actions & Roadmap Completion
-1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 26 milestones (M0 through M25) and all 71 functions in `PARITY.csv` are 100% WORKING.
-2. **Real-Time Audit Log Streaming Operational:** Live streaming of cryptographic audit events to SIEMs across API gateway (`/api/v1/orgs/{org}/audit-streams`), CLI (`ox org audit-stream`), and Next.js 15 UI (`AuditStreamingTab.tsx`).
-3. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x12 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
-4. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 9 enterprise backlog items (`OX-EXT-001` through `OX-EXT-009`) are **COMPLETED**. Platform is 100% production-ready.
+1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 28 milestones (M0 through M27) and all 73 functions in `PARITY.csv` are 100% WORKING.
+2. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 11 enterprise backlog items (`OX-EXT-001` through `OX-EXT-011`) are **COMPLETED**.
+3. **Stage S28 / Milestone M28 (Next Expansion):** SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger (`OX-EXT-012`, `OX-074`).
+4. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x14 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
