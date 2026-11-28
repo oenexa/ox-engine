@@ -46,6 +46,12 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "attestation":
+		if err := handleAttestationCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
 	case "issue":
 		if err := handleIssueCLI(apiClient, args); err != nil {
 			fmt.Printf("❌ %v\n", err)

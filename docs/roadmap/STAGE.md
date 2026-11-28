@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-29T00:36:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S27 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING, CUSTOM RULESET POLICIES & ENTERPRISE SAML 2.0 SSO ACHIEVED (73/73 FUNCTIONS WORKING)**  
+**Last Updated:** 2026-11-29T00:51:00+01:00  
+**Current Active Stage:** **ALL STAGES S0–S28 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING, CUSTOM RULESET POLICIES, ENTERPRISE SAML 2.0 SSO & SLSA LEVEL 3 ARTIFACT ATTESTATIONS ACHIEVED (74/74 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -38,7 +38,8 @@
 | **S25** | M25 | Real-Time Enterprise Audit Log Streaming to SIEMs with HMAC-SHA256 Signatures | **DONE** | `TestAuditStreamDispatchAndHMACSignature` (0.00s), `TestM25AuditStreamsHTTPAndDispatch` (0.07s), `TestOXCLIAuditStreamCommands` (0.00s), `TestLiveFourServiceHubE2E` (14.89s) |
 | **S26** | M26 | Enterprise Custom Ruleset Policies with Dry-Run Evaluation & Path Gating | **DONE** | `TestRulesetEngineEvaluationLogic` (0.00s), `TestRulesetStoreLifecycle` (0.04s), `TestM26HTTPRulesetsAndEvaluation` (0.04s), `TestOXCLIRulesetCommands` (0.00s), `TestLiveFourServiceHubE2E` (13.70s) |
 | **S27** | M27 | Enterprise SAML 2.0 Single Sign-On (SSO) with Cryptographic Assertion Verification & JIT Provisioning | **DONE** | `TestSAMLMetadataGeneration` (0.00s), `TestSAMLAssertionValidationAndSignature` (0.00s), `TestSAMLPGStoreLifecycleAndJIT` (0.08s), `TestM27SAMLHTTPAndDirectorySSO` (0.49s), `TestOXCLISAMLCommands` (0.00s), `TestLiveFourServiceHubE2E` (12.22s) |
-| **S28** | M28 | SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger | **IN PROGRESS** | In-toto v1.0 Statement & SLSA v1.0 Provenance predicate, RSA/Ed25519 cryptographic signing & bundle verification, PG18 ledger, ox CLI, UI |
+| **S28** | M28 | SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger | **DONE** | `TestAttestationPAEAndInTotoStatement` (0.00s), `TestAttestationRSAPSSSigningAndVerification` (0.02s), `TestAttestationStorePG18Lifecycle` (0.05s), `TestM28HTTPAttestationsAndVerification` (0.10s), `TestOXCLIAttestationCommands` (0.07s), `TestLiveFourServiceHubE2E` (10.78s) |
+| **S29** | M29 | Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation | **IN PROGRESS** | Pure Go regex & Shannon entropy custom pattern evaluator, PG18 pattern storage, dry-run audit metrics, live validation hooks, CLI, UI |
 
 ---
 
