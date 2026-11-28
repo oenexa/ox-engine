@@ -129,8 +129,11 @@ func handleRepoCLI(client *APIClient, args []string) error {
 	case "storage":
 		return handleRepoStorageCLI(client, args[1:])
 
+	case "commit":
+		return handleRepoCommitCLI(client, args[1:])
+
 	default:
-		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync, collaborator, lfs, storage)", sub)
+		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync, collaborator, lfs, storage, commit)", sub)
 	}
 }
 

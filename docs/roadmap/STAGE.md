@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
 **Last Updated:** 2026-11-28T02:04:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S16 COMPLETE — 100% GITHUB 1:1 PARITY ACHIEVED (62/62 FUNCTIONS WORKING)**  
+**Current Active Stage:** **ALL STAGES S0–S17 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM ACHIEVED (63/63 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -27,6 +27,7 @@
 | **S14** | M12 | Git-backed Wiki (`.wiki.git`), static pages with custom domains & TLS, snippets | **DONE** | `TestWikiGitLifecycleAndEdits` (2.24s), `TestM12PagesAndSnippetsLifecycle` (0.04s), `TestM12HTTPWikiPagesAndSnippets` (0.92s) |
 | **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **DONE** | `TestM15AdminOperationsAuditAndFlags` (0.04s), `TestM15HTTPAdminConsoleAuditFlagsAndBackup` (0.06s) |
 | **S16** | M16 | Permission-aware AI code suggestions with audit trail (advisory only) | **DONE** | `TestM16AssistantLifecycleAndBoundaries` (0.04s), `TestM16HTTPAssistantEndpointsAndBoundary` (0.05s) |
+| **S17** | M17 | Enterprise Hardware Security Module (HSM) FIPS 140-3 & Cryptographic Commit Verification | **DONE** | `TestM17HTTPHSMAndCommitSignatures` (0.16s), `TestHSMEngineSigningAndVerification` (0.00s), `TestOXCLIHSMAndCommitCommands` (0.00s) |
 
 ---
 
