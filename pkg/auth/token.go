@@ -83,7 +83,7 @@ func ExtractToken(r *http.Request) (token string, isPAT bool) {
 	ah := strings.TrimSpace(r.Header.Get("Authorization"))
 	if strings.HasPrefix(ah, "Bearer ") {
 		t := strings.TrimSpace(strings.TrimPrefix(ah, "Bearer "))
-		if strings.HasPrefix(t, "oxp_") {
+		if strings.HasPrefix(t, "oxp_") || strings.HasPrefix(t, "ox_pat_") {
 			return t, true
 		}
 		return t, false

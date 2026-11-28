@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T08:43:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S20 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS & AIR-GAPPED HA CLUSTERING ACHIEVED (66/66 FUNCTIONS WORKING)**  
+**Last Updated:** 2026-11-28T09:02:00+01:00  
+**Current Active Stage:** **ALL STAGES S0–S21 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING & FINE-GRAINED PATS ACHIEVED (67/67 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -31,6 +31,7 @@
 | **S18** | M18 | Real-Time Git Push Protection & Automated Secret Revocation Webhooks | **DONE** | `TestM18HTTPPushProtectionAndSecretRevocation` (0.18s), `TestPushProtectionEngineBlockingAndBypass` (0.19s), `TestOXCLIPushProtectionCommands` (0.00s) |
 | **S19** | M19 | Multi-Region Git LFS Geo-Replication & Multi-Backend Storage Engine | **DONE** | `TestM19HTTPLFSStorageAndGeoReplication` (0.04s), `TestLFSStoragePutGetExists` (0.05s), `TestOXCLILFSCommands` (0.00s), `TestLiveFourServiceHubE2E` (7.84s) |
 | **S20** | M20 | Air-Gapped High-Availability Clustering & Active-Active Go SSH Daemon Balancing | **DONE** | `TestClusterConsensusAndState` (0.04s), `TestM20HTTPClusterConsensusAndFailover` (0.04s), `TestOXCLIClusterCommands` (0.00s), `TestLiveFourServiceHubE2E` (9.94s, 6.70s) |
+| **S21** | M21 | Fine-Grained Repository-Scoped Personal Access Tokens & Granular Permission Delegation | **DONE** | `TestM21FineGrainedTokensHTTPAndGovernance` (0.06s), `TestOXCLITokenCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.80s, 6.79s) |
 
 ---
 

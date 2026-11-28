@@ -14,3 +14,4 @@ The following capabilities are enterprise expansion candidates proposed for futu
 | **OX-EXT-002** | Multi-Region Git LFS Geo-Replication | S3/GCS/MinIO backend abstraction with cross-region deduplication for global clusters | Post-v1.0 Enterprise | **COMPLETED (S19 / M19)** |
 | **OX-EXT-003** | Automated Secret Revocation Webhooks | Real-time push-protection webhooks alerting secret managers (Vault, AWS Secrets Manager) on commit | Post-v1.0 Enterprise | **COMPLETED (S18 / M18)** |
 | **OX-EXT-004** | Air-Gapped High-Availability Clustering | Raft-replicated metadata and active-active Go SSH daemon load balancing | Post-v1.0 Enterprise | **COMPLETED (S20 / M20)** |
+| **OX-EXT-005** | Fine-Grained Personal Access Tokens | Resource-level repository targeting, granular permission maps, and organization approvals | Post-v1.0 Enterprise | **COMPLETED (S21 / M21)** |

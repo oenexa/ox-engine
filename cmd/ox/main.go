@@ -100,6 +100,12 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "token":
+		if err := handleTokenCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
 	case "status":
 		fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 		fmt.Println("OX ENGINE STATUS: OPERATIONAL")

@@ -65,3 +65,4 @@ OX-063,M17-Security,Hardware Security Module (HSM) FIPS 140-3 & Cryptographic Co
 OX-064,M18-Security,Real-Time Git Push Protection & Automated Secret Revocation Webhooks,WORKING,P1,OX-056,TC-M18-01,ox-repository/internal/server/m18_push_protection_http_test.go
 OX-065,M19-Storage,Multi-Region Git LFS Geo-Replication & Multi-Backend Storage Engine,WORKING,P1,OX-025,TC-M19-01,ox-repository/internal/server/m19_lfs_storage_http_test.go
 OX-066,M20-Cluster,Air-Gapped High-Availability (HA) Clustering & Active-Active Go SSH Daemon Load Balancing,WORKING,P1,OX-022,TC-M20-01,ox-repository/internal/server/m20_cluster_http_test.go
+OX-067,M21-Identity,Fine-Grained Repository-Scoped Personal Access Tokens & Granular Permission Delegation,WORKING,P1,OX-007,TC-M21-01,ox-identity/internal/server/m21_fine_grained_http_test.go
