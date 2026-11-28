@@ -38,6 +38,8 @@ func handleOrgCLI(client *APIClient, args []string) error {
 		return handleIPAllowListCLI(client, args[1:])
 	case "scim":
 		return handleSCIMCLI(client, args[1:])
+	case "audit-stream", "stream":
+		return handleAuditStreamCLI(client, args[1:])
 	default:
 		return fmt.Errorf("unknown org sub-command: %s", sub)
 	}

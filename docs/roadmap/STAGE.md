@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T09:50:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S24 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS & SCIM 2.0 DIRECTORY SYNC ACHIEVED (70/70 FUNCTIONS WORKING)**  
+**Last Updated:** 2026-11-28T10:00:00+01:00  
+**Current Active Stage:** **ALL STAGES S0–S25 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC & AUDIT LOG STREAMING ACHIEVED (71/71 FUNCTIONS WORKING)**  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -35,6 +35,7 @@
 | **S22** | M22 | Speculative Merge Queue Execution & CI Batching with Auto-Ejection | **DONE** | `TestMergeQueueEngineSpeculativeExecution` (0.05s), `TestM22HTTPMergeQueueAndSpeculativeExecution` (4.11s), `TestOXCLIQueueCommands` (0.00s), `TestLiveFourServiceHubE2E` (11.25s) |
 | **S23** | M23 | Organization IP Allow Lists & CIDR Network Policy Enforcement | **DONE** | `TestIPAllowListLifecycleAndEvaluation` (0.05s), `TestM23IPAllowListsHTTPAndEvaluation` (0.06s), `TestOXCLIOrgIPAllowListCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.95s) |
 | **S24** | M24 | SCIM 2.0 & Enterprise Directory Synchronization with Automated Deprovisioning | **DONE** | `TestSCIMLifecycleAndDirectorySync` (0.21s), `TestM24SCIMHTTPAndDirectorySync` (0.09s), `TestOXCLISCIMCommands` (0.00s), `TestLiveFourServiceHubE2E` (11.94s) |
+| **S25** | M25 | Real-Time Enterprise Audit Log Streaming to SIEMs with HMAC-SHA256 Signatures | **DONE** | `TestAuditStreamDispatchAndHMACSignature` (0.00s), `TestM25AuditStreamsHTTPAndDispatch` (0.07s), `TestOXCLIAuditStreamCommands` (0.00s), `TestLiveFourServiceHubE2E` (14.89s) |
 
 ---
 
