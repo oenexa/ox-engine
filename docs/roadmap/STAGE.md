@@ -1,0 +1,37 @@
+# OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
+
+**Last Updated:** 2026-11-28T01:16:00+01:00  
+**Current Active Stage:** **S15 (M15 — Administration & Operations: Admin console, audit log search/export, feature flags, backup & tested restore drills)**  
+**Active Git Branch:** `feat/m12-wiki-pages` across core microservices repos
+
+---
+
+## Stage Progression Status
+
+| Stage | Milestone | Scope | State | Exit Proof / Verification |
+|---|---|---|---|---|
+| **S0** | M0 | Security hardening, inventory, mock audit, fail-closed auth, connection pools | **DONE** | Live DB/Redis connection pools, fail-closed 401 on write/push |
+| **S1** | M1 | Identity: WebAuthn, OAuth 2.1 PKCE, 5-tier RBAC/ABAC, GPG, recovery codes | **DONE** | Permission matrix passes, ECDSA P-256 passkey verification |
+| **S2** | M2 | Repositories: create, fork, settings, topics, deploy keys, visibility | **DONE** | Empty bare install; only authenticated user actions create repos |
+| **S3** | M3 | Git transport over HTTPS and Native Go SSH, protocol v2, hooks | **DONE** | Real clone, fetch, push, protocol v2, Ed25519 host key auth |
+| **S4** | M4 | Code browsing: git blame porcelain, tree, raw blobs, archive zip/tar.gz | **DONE** | Output bit-for-bit matches Git CLI; streaming archives pass |
+| **S5** | M6 Core | Branch protection rulesets, force push block, Four-Eyes separation | **DONE** | Cannot bypass through web, API, or Git push |
+| **S6** | M5 | Pull requests, reviews, merge methods (merge --no-ff, squash, rebase) | **DONE** | Four-Eyes enforced (Creator != Reviewer != Approver); merge passes |
+| **S7** | M5 | Issues, labels, milestones, issue comments, discussions | **DONE** | Complete issue lifecycle, comments, discussion categories |
+| **S8** | M8 | CI/CD workflow YAML engine, runner registration/heartbeat, secrets, artifacts | **DONE** | Pure YAML DAG runner; encrypted secrets; runner heartbeat |
+| **S9** | M14 | Service catalog read from repo metadata, RFC 8785 evidence ledger | **DONE** | SHA-256 hash chaining, adversarial tamper detection passes |
+| **S10** | M9 | Releases, binary asset downloads, package registries (OCI, npm, PyPI, Maven) | **DONE** | Git tag release publishing, streaming downloads with SHA-256 |
+| **S11** | M10 | DevSecOps, lockfile dependency graph, SARIF v2.1.0 ingestion, advisories | **DONE** | Planted vulnerabilities and SARIF alerts matched and alerted |
+| **S12** | M11 | Permission-filtered search, notifications feed, unread filter | **DONE** | Private repos and issues strictly invisible to unauthorized users |
+| **S13** | M13 | OpenAPI 3.1, GraphQL query engine, signed webhooks with retry, `ox` CLI | **DONE** | `TestM13WebhooksLifecycleAndDispatch`, `TestM13HTTPWebhooksOpenAPIAndGraphQL`, `TestOXCLICommandsAgainstAPI` |
+| **S14** | M12 | Git-backed Wiki (`.wiki.git`), static pages with custom domains & TLS, snippets | **DONE** | `TestWikiGitLifecycleAndEdits` (2.24s), `TestM12PagesAndSnippetsLifecycle` (0.04s), `TestM12HTTPWikiPagesAndSnippets` (0.92s) |
+| **S15** | M15 | Administration console, audit log export, feature flags, backup/restore drills | **IN PROGRESS** | Acceptance tests for Admin console, audit log export, feature flags |
+| **S16** | M16 | Permission-aware AI code suggestions with audit trail | **LOCKED** | Pending completion of S15 |
+
+---
+
+## Active Gate Verification Rules (Section 4 Strict Gating)
+1. Every function in the active stage works through UI and API (and CLI or Git client where relevant).
+2. Zero mocks, zero stubs, zero hardcoded fixtures in production execution paths.
+3. Unit, integration, and full live 4-service E2E integration test suite pass consecutively.
+4. Strictly zero files >= 385 lines of code (Law 7).

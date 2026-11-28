@@ -121,6 +121,43 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 		})
 	})
 
+	mux.HandleFunc("GET /api/v1/repos/{name}/wiki/pages", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"slug": "home", "title": "Home", "author": "alice"},
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}/wiki/pages/{slug}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"slug":       "home",
+			"title":      "Home",
+			"author":     "alice",
+			"commit_sha": "abc1234",
+			"content":    "# Welcome to Home",
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/snippets", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"id": "snip-101", "visibility": "public", "description": "Quick sort helper"},
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/snippets/{id}", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"id":          "snip-101",
+			"visibility":  "public",
+			"description": "Quick sort helper",
+			"files": []map[string]interface{}{
+				{"filename": "sort.go", "size_bytes": 128},
+			},
+		})
+	})
+
 	ts := httptest.NewServer(mux)
 	defer ts.Close()
 
@@ -166,5 +203,21 @@ func TestOXCLICommandsAgainstAPI(t *testing.T) {
 	}
 	if err := handleHookCLI(client, []string{"create", "ox-core", "--url=https://ci.oenexa.com/hook", "--events=push,pr", "--secret=super-secret"}); err != nil {
 		t.Fatalf("ox hook create failed: %v", err)
+	}
+
+	// 5. Wiki CLI tests
+	if err := handleWikiCLI(client, []string{"list", "ox-core"}); err != nil {
+		t.Fatalf("ox wiki list failed: %v", err)
+	}
+	if err := handleWikiCLI(client, []string{"view", "ox-core", "home"}); err != nil {
+		t.Fatalf("ox wiki view failed: %v", err)
+	}
+
+	// 6. Snippet CLI tests
+	if err := handleSnippetCLI(client, []string{"list"}); err != nil {
+		t.Fatalf("ox snippet list failed: %v", err)
+	}
+	if err := handleSnippetCLI(client, []string{"view", "snip-101"}); err != nil {
+		t.Fatalf("ox snippet view failed: %v", err)
 	}
 }

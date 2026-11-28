@@ -64,6 +64,18 @@ func main() {
 			os.Exit(1)
 		}
 
+	case "wiki":
+		if err := handleWikiCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
+	case "snippet":
+		if err := handleSnippetCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
 	case "status":
 		fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
 		fmt.Println("OX ENGINE STATUS: OPERATIONAL")
@@ -236,6 +248,8 @@ func printHelp() {
 	fmt.Println("  pr           Manage pull requests (list, create, view)")
 	fmt.Println("  run          Manage CI/CD workflow runs (list, view)")
 	fmt.Println("  hook         Manage repository webhooks (list, create)")
+	fmt.Println("  wiki         Manage repository wiki documentation (list, view)")
+	fmt.Println("  snippet      Manage multi-file code snippets (list, view)")
 	fmt.Println("  version      Display CLI version")
 	fmt.Println("\nEngine & Governance Commands:")
 	fmt.Println("  validate     Run code quality, linting & Law 7 line checks")
