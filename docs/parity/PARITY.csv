@@ -43,7 +43,7 @@ OX-041,M5-PRs,PR Commits/Files/Checks tabs + Line & multi-line review comments/s
 OX-042,M5-PRs,CODEOWNERS auto-reviewers + Approve/Request changes/Dismiss + Conflict detection,WORKING,P1,OX-040,TC-M5-03,ox-repository/internal/server/m5_collab_test.go
 OX-043,M5-PRs,Merge strategies (merge commit/squash/rebase) + Auto-merge + Merge queue + Revert,WORKING,P0,OX-038,TC-M5-04,ox-repository/internal/gitstore/ops.go
 OX-044,M7-Issues,Issues create/comment/close/reopen + Issue auto-close from merged PR (`Closes #N`),WORKING,P0,OX-006,TC-M7-01,ox-repository/internal/server/m5_collab_test.go
-OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,PARTIAL,P1,OX-044,TC-M7-02,ox-repository/internal/collab/pg_reviews_discussions.go
+OX-045,M7-Issues,Issue templates/forms + Reactions/Mentions/Attachments + Labels/Assignees/Milestones,WORKING,P1,OX-044,TC-M7-02,ox-repository/internal/collab/pg_issue_advanced.go
 OX-046,M7-Issues,Sub-issues/Dependencies + Search/Filters + Projects (Table/Board/Roadmap) + Discussions,WORKING,P2,OX-044,TC-M7-03,ox-repository/internal/server/m5_collab_test.go
 OX-047,M8-CICD,Real ox.yaml YAML parser & triggers (push/PR/tag/schedule/manual/API),WORKING,P0,OX-027,TC-M8-01,ox-workflow/internal/workflow/parser_test.go
 OX-048,M8-CICD,Durable job queue & distributed runner registration/heartbeats/labels,WORKING,P0,OX-006,TC-M8-02,ox-repository/internal/server/m8_ci_http_test.go

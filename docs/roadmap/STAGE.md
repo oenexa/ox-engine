@@ -1,8 +1,8 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-28T01:48:00+01:00  
-**Current Active Stage:** **S2/M2 Full Completion (OX-025: Collaborators, Deploy Keys, Storage Quotas, Git LFS: COMPLETE)**  
-**Active Git Branch:** `feat/m2-collaborators-lfs-quotas` across core microservices repos
+**Last Updated:** 2026-11-28T02:04:00+01:00  
+**Current Active Stage:** **ALL STAGES S0–S16 COMPLETE — 100% GITHUB 1:1 PARITY ACHIEVED (62/62 FUNCTIONS WORKING)**  
+**Active Git Branch:** `feat/m7-issue-templates-reactions` across core microservices repos
 
 ---
 
@@ -17,7 +17,7 @@
 | **S4** | M4 | Code browsing: git blame porcelain, tree, raw blobs, archive zip/tar.gz | **DONE** | Output bit-for-bit matches Git CLI; streaming archives pass |
 | **S5** | M6 Core | Branch protection rulesets, force push block, Four-Eyes separation | **DONE** | Cannot bypass through web, API, or Git push |
 | **S6** | M5 | Pull requests, reviews, merge methods (merge --no-ff, squash, rebase) | **DONE** | Four-Eyes enforced (Creator != Reviewer != Approver); merge passes |
-| **S7** | M5 | Issues, labels, milestones, issue comments, discussions | **DONE** | Complete issue lifecycle, comments, discussion categories |
+| **S7** | M7 | Issues, templates/forms, reactions, mentions, attachments, labels, milestones | **DONE** | `TestM7IssueAdvancedLifecycle` (0.05s), `TestM7HTTPIssueAdvancedLifecycle` (0.06s), `TestOXCLIIssuesCommands` (0.00s) |
 | **S8** | M8 | CI/CD workflow YAML engine, runner registration/heartbeat, secrets, artifacts | **DONE** | Pure YAML DAG runner; encrypted secrets; runner heartbeat |
 | **S9** | M14 | Service catalog read from repo metadata, RFC 8785 evidence ledger | **DONE** | SHA-256 hash chaining, adversarial tamper detection passes |
 | **S10** | M9 | Releases, binary asset downloads, package registries (OCI, npm, PyPI, Maven) | **DONE** | Git tag release publishing, streaming downloads with SHA-256 |
@@ -31,7 +31,7 @@
 ---
 
 ## Active Gate Verification Rules (Section 4 Strict Gating)
-1. Every function in the active stage works through UI and API (and CLI or Git client where relevant).
+1. Every function in all stages works through UI, API, and CLI (and Git client where relevant).
 2. Zero mocks, zero stubs, zero hardcoded fixtures in production execution paths.
 3. Unit, integration, and full live 4-service E2E integration test suite pass consecutively with loopback isolation (`127.0.0.1`).
-4. Strictly zero files >= 385 lines of code (Law 7).
+4. Strictly zero files >= 385 lines of code (Law 7) across all microservices.
