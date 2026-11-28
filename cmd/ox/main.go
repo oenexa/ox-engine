@@ -34,10 +34,35 @@ func main() {
 	domains := catalog.NewDomainRegistry()
 	comp := compliance.NewEvaluator()
 	bench := telemetry.NewBenchmarkEvaluator()
+	apiClient := NewAPIClient()
 
 	switch command {
-	case "--version", "-v":
-		fmt.Printf("OX Engine v%s (OENEXAHUB Engineering Operating System)\n", EngineVersion)
+	case "version", "--version", "-v":
+		fmt.Printf("ox v%s (OENEXAHUB Engineering Operating System CLI)\n", EngineVersion)
+
+	case "repo":
+		if err := handleRepoCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
+	case "pr":
+		if err := handlePRCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
+	case "run":
+		if err := handleRunCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
+
+	case "hook":
+		if err := handleHookCLI(apiClient, args); err != nil {
+			fmt.Printf("❌ %v\n", err)
+			os.Exit(1)
+		}
 
 	case "status":
 		fmt.Println("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
@@ -206,7 +231,13 @@ func main() {
 
 func printHelp() {
 	fmt.Println("Usage: ox <command> [flags]")
-	fmt.Println("Commands:")
+	fmt.Println("API Commands (work against hub.oenexa.com / OX_HOST):")
+	fmt.Println("  repo         Manage repositories (list, create, view)")
+	fmt.Println("  pr           Manage pull requests (list, create, view)")
+	fmt.Println("  run          Manage CI/CD workflow runs (list, view)")
+	fmt.Println("  hook         Manage repository webhooks (list, create)")
+	fmt.Println("  version      Display CLI version")
+	fmt.Println("\nEngine & Governance Commands:")
 	fmt.Println("  validate     Run code quality, linting & Law 7 line checks")
 	fmt.Println("  governance   Enforce Law 6 (zero-mock) & Law 7 (ceiling) mandates")
 	fmt.Println("  security     Run SAST, secret detection, and OPA policies")

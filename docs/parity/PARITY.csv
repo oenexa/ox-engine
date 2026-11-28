@@ -56,7 +56,7 @@ OX-054,M9-Releases,Releases/Drafts/Pre-releases/Notes/Checksums/Assets backed by
 OX-055,M9-Packages,Container (OCI) + npm + Maven + PyPI package registries,WORKING,P2,OX-008,TC-M9-02,ox-repository/internal/server/m9_releases_http_test.go
 OX-056,M10-Security,Dependency graph + Vulnerability alerts + Code scanning (SARIF) + Secret scanning + Advisories,WORKING,P1,OX-050,TC-M10-01,ox-repository/internal/server/m10_devsecops_http_test.go
 OX-057,M11-Search,Permission-filtered search (code/repos/commits/issues/PRs/users) + Command palette + Notifications,WORKING,P1,OX-020,TC-M11-01,ox-repository/internal/server/m11_search_notifications_test.go
-OX-058,M13-API,OpenAPI 3.1 + GraphQL + Pagination + Rate limits + Signed Webhooks + Real `ox` CLI,PARTIAL,P1,OX-008,TC-M13-01,ox-engine/cmd/ox/main.go
+OX-058,M13-API,OpenAPI 3.1 + GraphQL + Pagination + Rate limits + Signed Webhooks + Real `ox` CLI,WORKING,P1,OX-008,TC-M13-01,ox-repository/internal/server/m13_api_webhooks_http_test.go
 OX-059,M12-Docs,Git-backed Wiki + Static Pages with Caddy TLS + Code Snippets,MISSING,P2,OX-026,TC-M12-01,-
 OX-060,M15-Admin,Admin console + Audit log search/export + Feature flags + Backup & tested restore drill,MISSING,P1,OX-006,TC-M15-01,-
 OX-061,M15-Obs,Real Prometheus/Loki/Tempo telemetry (replace hardcoded metrics=42),WORKING,P1,OX-006,TC-M15-02,ox-monitor/cmd/ox-monitor/main_test.go

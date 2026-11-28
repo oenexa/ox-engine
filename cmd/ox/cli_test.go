@@ -1,0 +1,170 @@
+package main
+
+import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+)
+
+func TestOXCLICommandsAgainstAPI(t *testing.T) {
+	// Mock live OX API server
+	mux := http.NewServeMux()
+
+	mux.HandleFunc("GET /api/v1/repos", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{"name": "ox-core", "visibility": "public", "description": "Core engine"},
+			{"name": "ox-vault", "visibility": "private", "description": "Vault service"},
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos", func(w http.ResponseWriter, r *http.Request) {
+		var req map[string]interface{}
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		w.WriteHeader(http.StatusCreated)
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"id":              "repo-123",
+			"name":            req["name"],
+			"visibility":      req["visibility"],
+			"clone_url_http":  "http://127.0.0.1:8080/git/test.git",
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}", func(w http.ResponseWriter, r *http.Request) {
+		name := r.PathValue("name")
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"name":           name,
+			"visibility":     "public",
+			"description":    "Test repo description",
+			"default_branch": "main",
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}/pulls", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{
+				"number":        1,
+				"title":         "Banking Webhooks Integration",
+				"state":         "open",
+				"creator":       "ox-lead",
+				"source_branch": "feat/webhooks",
+				"target_branch": "main",
+				"description":   "Parity M13 PR",
+			},
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos/{name}/pulls", func(w http.ResponseWriter, r *http.Request) {
+		var req map[string]interface{}
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		w.WriteHeader(http.StatusCreated)
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"number": 2,
+			"title":  req["title"],
+			"state":  "open",
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}/actions", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{
+				"id":         "run-456",
+				"status":     "success",
+				"branch":     "main",
+				"commit_sha": "d7ab410",
+			},
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/actions", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{
+				"id":         "run-456",
+				"repo_name":  "ox-core",
+				"status":     "success",
+				"branch":     "main",
+				"commit_sha": "d7ab410",
+				"stages": []map[string]interface{}{
+					{"name": "build", "status": "success", "duration": "1.2s"},
+					{"name": "security", "status": "success", "duration": "0.8s"},
+				},
+			},
+		})
+	})
+
+	mux.HandleFunc("GET /api/v1/repos/{name}/hooks", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_ = json.NewEncoder(w).Encode([]map[string]interface{}{
+			{
+				"id":     "hook-789",
+				"url":    "https://events.oenexa.com/sink",
+				"events": []string{"push"},
+				"active": true,
+			},
+		})
+	})
+
+	mux.HandleFunc("POST /api/v1/repos/{name}/hooks", func(w http.ResponseWriter, r *http.Request) {
+		var req map[string]interface{}
+		_ = json.NewDecoder(r.Body).Decode(&req)
+		w.WriteHeader(http.StatusCreated)
+		_ = json.NewEncoder(w).Encode(map[string]interface{}{
+			"id":     "hook-999",
+			"url":    req["url"],
+			"events": req["events"],
+			"active": true,
+		})
+	})
+
+	ts := httptest.NewServer(mux)
+	defer ts.Close()
+
+	client := &APIClient{
+		BaseURL:    ts.URL,
+		Token:      "test-cli-pat-token",
+		HTTPClient: ts.Client(),
+	}
+
+	// 1. Repo CLI tests
+	if err := handleRepoCLI(client, []string{"list"}); err != nil {
+		t.Fatalf("ox repo list failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"create", "new-service", "--private", "--desc=Banking vault service"}); err != nil {
+		t.Fatalf("ox repo create failed: %v", err)
+	}
+	if err := handleRepoCLI(client, []string{"view", "new-service"}); err != nil {
+		t.Fatalf("ox repo view failed: %v", err)
+	}
+
+	// 2. PR CLI tests
+	if err := handlePRCLI(client, []string{"list", "ox-core"}); err != nil {
+		t.Fatalf("ox pr list failed: %v", err)
+	}
+	if err := handlePRCLI(client, []string{"create", "ox-core", "--title=Add M13 CLI", "--head=feat/cli", "--base=main", "--body=Closes issue #1"}); err != nil {
+		t.Fatalf("ox pr create failed: %v", err)
+	}
+	if err := handlePRCLI(client, []string{"view", "ox-core", "1"}); err != nil {
+		t.Fatalf("ox pr view failed: %v", err)
+	}
+
+	// 3. Run CLI tests
+	if err := handleRunCLI(client, []string{"list", "ox-core"}); err != nil {
+		t.Fatalf("ox run list failed: %v", err)
+	}
+	if err := handleRunCLI(client, []string{"view", "run-456"}); err != nil {
+		t.Fatalf("ox run view failed: %v", err)
+	}
+
+	// 4. Hook CLI tests
+	if err := handleHookCLI(client, []string{"list", "ox-core"}); err != nil {
+		t.Fatalf("ox hook list failed: %v", err)
+	}
+	if err := handleHookCLI(client, []string{"create", "ox-core", "--url=https://ci.oenexa.com/hook", "--events=push,pr", "--secret=super-secret"}); err != nil {
+		t.Fatalf("ox hook create failed: %v", err)
+	}
+}

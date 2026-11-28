@@ -10,7 +10,7 @@ func testDSN() string {
 	if v := os.Getenv("OX_TEST_POSTGRES_DSN"); v != "" {
 		return v
 	}
-	return "postgres://postgres@127.0.0.1:55432/ox_platform_test?sslmode=disable"
+	return "postgres://postgres@127.0.0.1:5432/ox_platform_test?sslmode=disable"
 }
 
 func testRedis() string {
