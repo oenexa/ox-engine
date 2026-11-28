@@ -1,8 +1,8 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-28T02:04:00+01:00  
+**Last Updated:** 2026-11-28T02:11:00+01:00  
 **Current Phase:** **100% GITHUB 1:1 PARITY ACHIEVED ACROSS ALL 17 MILESTONES (M0 through M16 + All Parity Slices COMPLETE)**  
-**Active Git Branch:** `feat/m7-issue-templates-reactions` across core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`)
+**Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
 ## PARITY.csv Status Counts (62 Tracked Functions)
 - **WORKING:** 62 (`OX-001`..`OX-062`)
