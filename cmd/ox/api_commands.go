@@ -138,6 +138,9 @@ func handleRepoCLI(client *APIClient, args []string) error {
 	case "attestation":
 		return handleAttestationCLI(client, args[1:])
 
+	case "secret-pattern":
+		return handleSecretPatternCLI(client, args[1:])
+
 	default:
 		return fmt.Errorf("unknown repo subcommand: %s (choose from list, create, view, import, mirror-sync, collaborator, lfs, storage, commit, ruleset)", sub)
 	}

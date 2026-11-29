@@ -63,9 +63,10 @@
 - **M26 (Custom Ruleset Policies with Dry-Run Evaluation):** Multi-constraint commit message regex, author email domain matching, restricted file path gating, force push block, signed commits, dry-run simulation mode (`evaluate`) with non-blocking warnings and PostgreSQL 18 audit evaluation tracking, active blocking mode, and Next.js 15 UI `RulesetsTab.tsx`.
 - **M27 (Enterprise SAML 2.0 Single Sign-On):** Pure native Go SAML 2.0 XML assertion validation, RSA-SHA256 signature verification, dynamic SP metadata endpoint, Just-In-Time (JIT) account provisioning, organization SSO enforcement policies, Next.js 15 UI `SAMLTab.tsx`, `ox` CLI, and live Gateway E2E verification.
 - **M28 (SLSA Level 3 In-Toto Software Supply Chain Attestations):** Pure Go in-toto Statement v1.0 and SLSA Provenance v1.0 predicate engine, RSA-PSS DSSE envelope signing and verification, PostgreSQL 18 attestation ledger, artifact SHA-256 verification endpoint, Next.js 15 UI `AttestationsTab.tsx`, `ox` CLI, and live Gateway E2E verification.
+- **M29 (Secret Scanning Custom Patterns):** Pure Go regex and Shannon entropy custom pattern evaluator, dual enforcement modes (dry-run metrics vs push-protection blocking), PostgreSQL 18 pattern and match ledger, interactive pattern test sandbox, Next.js 15 UI `CustomPatternsTab.tsx`, `ox` CLI, and live Gateway E2E verification.
 
 ## Next Actions & Roadmap Completion
-1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 29 milestones (M0 through M28) and all 74 functions in `PARITY.csv` are 100% WORKING.
-2. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 12 enterprise backlog items (`OX-EXT-001` through `OX-EXT-012`) are **COMPLETED**.
-3. **Stage S29 / Milestone M29 (Next Expansion):** Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run (`OX-EXT-013`, `OX-075`).
-4. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x15 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
+1. **Full Roadmap Parity + Enterprise Expansion Achieved:** All 30 milestones (M0 through M29) and all 75 functions in `PARITY.csv` are 100% WORKING.
+2. **Post-Parity Enterprise Scope (`BACKLOG.md`):** All 13 enterprise backlog items (`OX-EXT-001` through `OX-EXT-013`) are **COMPLETED**.
+3. **Stage S30 / Milestone M30 (Next Expansion):** Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces (`OX-EXT-014`, `OX-076`).
+4. **Mandatory E2E Verified:** Live 4-service E2E integration test suite (`TestLiveFourServiceHubE2E`) passed x16 consecutively with loopback isolation (`127.0.0.1`), zero mocks, and zero firewall alerts.
