@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-30T02:25:00+01:00  
-**Current Active Stage:** **STAGE S31 / MILESTONE M31 (OX-EXT-015, OX-077): ENTERPRISE MANAGED USERS (EMU) & OIDC ATTRIBUTE MAPPING** (76/76 Prior Functions 100% COMPLETE & VERIFIED)  
+**Last Updated:** 2026-11-30T02:45:00+01:00  
+**Current Active Stage:** **STAGE S32 / MILESTONE M32 (OX-EXT-016, OX-078): ENTERPRISE FORK NETWORK GOVERNANCE & CODE DETACHMENT POLICIES** (77/77 Prior Functions 100% COMPLETE & VERIFIED)  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -41,7 +41,8 @@
 | **S28** | M28 | SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger | **DONE** | `TestAttestationPAEAndInTotoStatement` (0.00s), `TestAttestationRSAPSSSigningAndVerification` (0.02s), `TestAttestationStorePG18Lifecycle` (0.05s), `TestM28HTTPAttestationsAndVerification` (0.10s), `TestOXCLIAttestationCommands` (0.07s), `TestLiveFourServiceHubE2E` (10.78s) |
 | **S29** | M29 | Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation | **DONE** | `TestShannonEntropy` (0.00s), `TestCustomPatternEvaluationAndKeywordPruning` (0.00s), `TestCustomPatternPushProtectionVsDryRun` (0.00s), `TestCustomPatternInteractiveTesting` (0.00s), `TestCustomPatternStorePG18Lifecycle` (0.04s), `TestM29HTTPCustomPatternsAndEnforcement` (0.04s), `TestOXCLICustomPatternCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.08s) |
 | **S30** | M30 | Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces with Coordinated Disclosure | **DONE** | `TestAdvisoryIDGenerationAndValidation` (0.00s), `TestAdvisoryStateTransitions` (0.00s), `TestAdvisoryStorePG18Lifecycle` (0.05s), `TestM30HTTPAdvisoriesAndPVR` (0.15s), `TestOXCLIAdvisoryCommands` (0.00s), `TestLiveFourServiceHubE2E` (14.90s) |
-| **S31** | M31 | Enterprise Managed Users (EMU) & OIDC Identity Provider Attribute Mapping | **IN PROGRESS** | Institutional user lifecycle governance, OIDC claim-to-role mappings, directory-managed enterprise accounts, restriction of external repo creation |
+| **S31** | M31 | Enterprise Managed Users (EMU) & OIDC Identity Provider Attribute Mapping | **DONE** | `TestEMUUsernameNormalization` (0.00s), `TestEvaluateClaimMappings` (0.00s), `TestEMUStorePG18Lifecycle` (3.08s), `TestM31EnterpriseManagedUsersHTTP` (0.04s), `TestCLIEmuSubcommands` (3.07s), `TestLiveFourServiceHubE2E` (7.00s) |
+| **S32** | M32 | Enterprise Fork Network Governance & Code Detachment Policies | **IN PROGRESS** | Fork network hierarchy, parent detachment workflow, cross-org upstream sync, and fork creation DLP enforcement |
 
 ---
 

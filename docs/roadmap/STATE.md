@@ -1,17 +1,17 @@
 # Engineering State Tracker (`docs/roadmap/STATE.md`)
 
-**Last Updated:** 2026-11-30T02:26:00+01:00  
-**Current Phase:** **ALL 30 MILESTONES (M0 through M30) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING, CUSTOM RULESET POLICIES, ENTERPRISE SAML 2.0 SSO, SLSA LEVEL 3 ATTESTATIONS, CUSTOM SECRET PATTERNS & PRIVATE VULNERABILITY REPORTING (PVR) WORKING**  
+**Last Updated:** 2026-11-30T02:45:00+01:00  
+**Current Phase:** **ALL 31 MILESTONES (M0 through M31) COMPLETE — 100% GITHUB PARITY + ENTERPRISE FIPS 140-3 HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING, CUSTOM RULESET POLICIES, ENTERPRISE SAML 2.0 SSO, SLSA LEVEL 3 ATTESTATIONS, CUSTOM SECRET PATTERNS, PRIVATE VULNERABILITY REPORTING (PVR) & ENTERPRISE MANAGED USERS (EMU) WORKING**  
 **Active Git Branch:** `main` across all core repos (`ox-engine`, `ox-api`, `ox-identity`, `ox-repository`, `ox-monitor`, `ox-ui`, `ox-workflow`, `ox-runner`, `ox-evidence`, `ox-security`, `ox-agent`, `ox-governance`)
 
-## PARITY.csv Status Counts (76 Tracked Functions)
-- **WORKING:** 76 (`OX-001`..`OX-076`)
+## PARITY.csv Status Counts (77 Tracked Functions)
+- **WORKING:** 77 (`OX-001`..`OX-077`)
 - **PARTIAL:** 0
 - **MOCK:** 0
 - **BROKEN:** 0
 - **MISSING:** 0
 
-*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 76 WORKING + 0 PARTIAL + 0 MISSING = 76 rows. 100.0% completion rate.)*
+*(Verified via `Import-Csv PARITY.csv | Group-Object current_state`: 77 WORKING + 0 PARTIAL + 0 MISSING = 77 rows. 100.0% completion rate.)*
 
 ## Verified Passing Test Evidence (Zero-Mock Local PostgreSQL 18 + Redis 7 + Real Git + Real SSH)
 1. `ox-repository/internal/collab`: `TestM7IssueAdvancedLifecycle` -> PASS (0.05s).
@@ -35,6 +35,7 @@
 19. `ox-repository/internal/attestations & server`: `TestAttestationPAEAndInTotoStatement` (0.00s), `TestAttestationRSAPSSSigningAndVerification` (0.02s), `TestAttestationStorePG18Lifecycle` (0.05s), `TestM28HTTPAttestationsAndVerification` (0.10s), `TestOXCLIAttestationCommands` (0.07s).
 20. `ox-repository/internal/custompatterns & server`: `TestShannonEntropy` (0.00s), `TestCustomPatternEvaluationAndKeywordPruning` (0.00s), `TestCustomPatternPushProtectionVsDryRun` (0.00s), `TestCustomPatternInteractiveTesting` (0.00s), `TestCustomPatternStorePG18Lifecycle` (0.04s), `TestM29HTTPCustomPatternsAndEnforcement` (0.04s), `TestOXCLICustomPatternCommands` (0.00s).
 21. `ox-repository/internal/advisories & server`: `TestAdvisoryIDGenerationAndValidation` (0.00s), `TestAdvisoryStateTransitions` (0.00s), `TestAdvisoryStorePG18Lifecycle` (0.05s), `TestM30HTTPAdvisoriesAndPVR` (0.15s), `TestOXCLIAdvisoryCommands` (0.00s).
+22. `ox-identity/internal/emu & server`: `TestEMUUsernameNormalization` (0.00s), `TestEvaluateClaimMappings` (0.00s), `TestEMUStorePG18Lifecycle` (3.08s), `TestM31EnterpriseManagedUsersHTTP` (0.04s), `TestCLIEmuSubcommands` (3.07s).
 
 ## Milestone Status Summary
 - **M0 (Security Baseline):** Fail-closed auth, connection pools, constant-time comparisons, zero mocks.
@@ -68,3 +69,4 @@
 - **M28 (SLSA Level 3 Attestations):** Pure Go in-toto Statement v1.0 and SLSA Provenance v1.0, RSA-PSS signature engine, PG18 provenance ledger.
 - **M29 (Secret Scanning Custom Patterns):** Proprietary regex & Shannon entropy engine, push-protection dry-run metrics, interactive testing sandbox.
 - **M30 (Private Vulnerability Reporting & Collaborative Advisories):** Confidential advisory reporting, isolated patch branches, Four-Eyes access control, discussion threads, and public disclosure lifecycle.
+- **M31 (Enterprise Managed Users & OIDC Attribute Mapping):** Centralized IdP attribute mapping, automated username normalization with namespace suffixing, institutional role assignment, and DLP personal repo creation enforcement.
