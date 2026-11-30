@@ -76,3 +76,4 @@ OX-074,M28-Attestations,SLSA Level 3 In-Toto Cryptographic Software Supply Chain
 OX-075,M29-Security,Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation,WORKING,P1,OX-027,TC-M29-01,ox-repository/internal/server/m29_custompatterns_http_test.go
 OX-076,M30-Security,Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces,WORKING,P1,OX-027,TC-M30-01,ox-repository/internal/server/m30_advisories_http_test.go
 OX-077,M31-Identity,Enterprise Managed Users (EMU) & OIDC Identity Provider Attribute Mapping,WORKING,P1,OX-001,TC-M31-01,ox-identity/internal/server/m31_emu_http_test.go
+OX-078,M32-Repositories,Enterprise Fork Network Governance & Code Detachment Policies,WORKING,P1,OX-021,TC-M32-01,ox-repository/internal/server/m32_forks_http_test.go

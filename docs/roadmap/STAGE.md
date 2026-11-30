@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-30T02:45:00+01:00  
-**Current Active Stage:** **STAGE S32 / MILESTONE M32 (OX-EXT-016, OX-078): ENTERPRISE FORK NETWORK GOVERNANCE & CODE DETACHMENT POLICIES** (77/77 Prior Functions 100% COMPLETE & VERIFIED)  
+**Last Updated:** 2026-11-30T03:00:00+01:00  
+**Current Active Stage:** **STAGE S33 / MILESTONE M33 (OX-EXT-017, OX-079): ENTERPRISE GLOBAL CUSTOM PROPERTIES & METADATA SCHEMA GOVERNANCE** (78/78 Prior Functions 100% COMPLETE & VERIFIED)  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -42,7 +42,8 @@
 | **S29** | M29 | Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation | **DONE** | `TestShannonEntropy` (0.00s), `TestCustomPatternEvaluationAndKeywordPruning` (0.00s), `TestCustomPatternPushProtectionVsDryRun` (0.00s), `TestCustomPatternInteractiveTesting` (0.00s), `TestCustomPatternStorePG18Lifecycle` (0.04s), `TestM29HTTPCustomPatternsAndEnforcement` (0.04s), `TestOXCLICustomPatternCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.08s) |
 | **S30** | M30 | Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces with Coordinated Disclosure | **DONE** | `TestAdvisoryIDGenerationAndValidation` (0.00s), `TestAdvisoryStateTransitions` (0.00s), `TestAdvisoryStorePG18Lifecycle` (0.05s), `TestM30HTTPAdvisoriesAndPVR` (0.15s), `TestOXCLIAdvisoryCommands` (0.00s), `TestLiveFourServiceHubE2E` (14.90s) |
 | **S31** | M31 | Enterprise Managed Users (EMU) & OIDC Identity Provider Attribute Mapping | **DONE** | `TestEMUUsernameNormalization` (0.00s), `TestEvaluateClaimMappings` (0.00s), `TestEMUStorePG18Lifecycle` (3.08s), `TestM31EnterpriseManagedUsersHTTP` (0.04s), `TestCLIEmuSubcommands` (3.07s), `TestLiveFourServiceHubE2E` (7.00s) |
-| **S32** | M32 | Enterprise Fork Network Governance & Code Detachment Policies | **IN PROGRESS** | Fork network hierarchy, parent detachment workflow, cross-org upstream sync, and fork creation DLP enforcement |
+| **S32** | M32 | Enterprise Fork Network Governance & Code Detachment Policies | **DONE** | `TestForkPolicyValidation` (0.00s), `TestBuildNetworkTree` (0.00s), `TestEvaluateSyncStatus` (0.00s), `TestForkStorePG18Lifecycle` (0.04s), `TestM32ForkNetworkHTTP` (0.06s), `TestCLIForkSubcommands` (0.00s), `TestLiveFourServiceHubE2E` (10.96s) |
+| **S33** | M33 | Enterprise Global Custom Properties & Metadata Schema Governance | **IN PROGRESS** | Typed metadata properties (string, number, date, single-select, multi-select), required property enforcement, ruleset targeting by property |
 
 ---
 
