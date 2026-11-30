@@ -74,3 +74,4 @@ OX-072,M26-Rulesets,Enterprise Custom Ruleset Policies with Dry-Run Evaluation &
 OX-073,M27-Identity,Enterprise SAML 2.0 Single Sign-On (SSO) with Cryptographic Assertion Verification & JIT Provisioning,WORKING,P1,OX-001,TC-M27-01,ox-identity/internal/server/m27_saml_http_test.go
 OX-074,M28-Attestations,SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger,WORKING,P1,OX-027,TC-M28-01,ox-repository/internal/server/m28_attestations_http_test.go
 OX-075,M29-Security,Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation,WORKING,P1,OX-027,TC-M29-01,ox-repository/internal/server/m29_custompatterns_http_test.go
+OX-076,M30-Security,Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces,WORKING,P1,OX-027,TC-M30-01,ox-repository/internal/server/m30_advisories_http_test.go

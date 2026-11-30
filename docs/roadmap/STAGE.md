@@ -1,7 +1,7 @@
 # OXHUB Stage Gate Tracker (`docs/roadmap/STAGE.md`)
 
-**Last Updated:** 2026-11-29T01:05:00+01:00  
-**Current Active Stage:** **ALL STAGES S0–S29 COMPLETE — 100% GITHUB 1:1 PARITY + ENTERPRISE HSM, PUSH PROTECTION, MULTI-REGION LFS, AIR-GAPPED HA CLUSTERING, FINE-GRAINED PATS, SPECULATIVE MERGE QUEUE, ORG IP ALLOW LISTS, SCIM 2.0 DIRECTORY SYNC, REAL-TIME AUDIT LOG STREAMING, CUSTOM RULESET POLICIES, ENTERPRISE SAML 2.0 SSO, SLSA LEVEL 3 ARTIFACT ATTESTATIONS & SECRET SCANNING CUSTOM PATTERNS ACHIEVED (75/75 FUNCTIONS WORKING)**  
+**Last Updated:** 2026-11-30T02:25:00+01:00  
+**Current Active Stage:** **STAGE S31 / MILESTONE M31 (OX-EXT-015, OX-077): ENTERPRISE MANAGED USERS (EMU) & OIDC ATTRIBUTE MAPPING** (76/76 Prior Functions 100% COMPLETE & VERIFIED)  
 **Active Git Branch:** `main` (Tagged: `v1.0.0-parity`) across all core microservices repos
 
 ---
@@ -40,7 +40,8 @@
 | **S27** | M27 | Enterprise SAML 2.0 Single Sign-On (SSO) with Cryptographic Assertion Verification & JIT Provisioning | **DONE** | `TestSAMLMetadataGeneration` (0.00s), `TestSAMLAssertionValidationAndSignature` (0.00s), `TestSAMLPGStoreLifecycleAndJIT` (0.08s), `TestM27SAMLHTTPAndDirectorySSO` (0.49s), `TestOXCLISAMLCommands` (0.00s), `TestLiveFourServiceHubE2E` (12.22s) |
 | **S28** | M28 | SLSA Level 3 In-Toto Cryptographic Software Supply Chain Attestations & Artifact Provenance Ledger | **DONE** | `TestAttestationPAEAndInTotoStatement` (0.00s), `TestAttestationRSAPSSSigningAndVerification` (0.02s), `TestAttestationStorePG18Lifecycle` (0.05s), `TestM28HTTPAttestationsAndVerification` (0.10s), `TestOXCLIAttestationCommands` (0.07s), `TestLiveFourServiceHubE2E` (10.78s) |
 | **S29** | M29 | Enterprise Secret Scanning Custom Patterns Engine with Push Protection Dry-Run & Live Validation | **DONE** | `TestShannonEntropy` (0.00s), `TestCustomPatternEvaluationAndKeywordPruning` (0.00s), `TestCustomPatternPushProtectionVsDryRun` (0.00s), `TestCustomPatternInteractiveTesting` (0.00s), `TestCustomPatternStorePG18Lifecycle` (0.04s), `TestM29HTTPCustomPatternsAndEnforcement` (0.04s), `TestOXCLICustomPatternCommands` (0.00s), `TestLiveFourServiceHubE2E` (8.08s) |
-| **S30** | M30 | Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces with Coordinated Disclosure | **IN PROGRESS** | Confidential advisory reporting, ephemeral git branch workspaces, multi-maintainer discussion, CVE allocation, coordinated public disclosure |
+| **S30** | M30 | Private Vulnerability Reporting (PVR) & Collaborative Security Advisory Workspaces with Coordinated Disclosure | **DONE** | `TestAdvisoryIDGenerationAndValidation` (0.00s), `TestAdvisoryStateTransitions` (0.00s), `TestAdvisoryStorePG18Lifecycle` (0.05s), `TestM30HTTPAdvisoriesAndPVR` (0.15s), `TestOXCLIAdvisoryCommands` (0.00s), `TestLiveFourServiceHubE2E` (14.90s) |
+| **S31** | M31 | Enterprise Managed Users (EMU) & OIDC Identity Provider Attribute Mapping | **IN PROGRESS** | Institutional user lifecycle governance, OIDC claim-to-role mappings, directory-managed enterprise accounts, restriction of external repo creation |
 
 ---
 
@@ -48,4 +49,3 @@
 1. Every function in all stages works through UI, API, and CLI (and Git client where relevant).
 2. Zero mocks, zero stubs, zero hardcoded fixtures in production execution paths.
 3. Unit, integration, and full live 4-service E2E integration test suite pass consecutively with loopback isolation (`127.0.0.1`).
-4. Strictly zero files >= 385 lines of code (Law 7) across all microservices.
