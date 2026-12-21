@@ -28,3 +28,10 @@ go build -o bin/ox ./cmd/ox
 
 ## Governance
 Governed by the OENEXA Chief Technology Office and Enterprise Architecture Council under **ADR-005**.
+
+## Documentation
+- [Documentation Index](docs/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Changelog](docs/CHANGELOG.md)
+- [Security](docs/SECURITY.md)
+- [Roadmap](docs/ROADMAP.md)
