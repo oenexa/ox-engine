@@ -34,4 +34,4 @@ Governed by the OENEXA Chief Technology Office and Enterprise Architecture Counc
 - [Architecture](docs/ARCHITECTURE.md)
 - [Changelog](docs/CHANGELOG.md)
 - [Security](docs/SECURITY.md)
-- [Roadmap](docs/ROADMAP.md)
+- [Roadmap & Milestone State](docs/roadmap/STATE.md)

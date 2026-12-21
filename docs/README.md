@@ -1,13 +1,14 @@
 # ox-engine Documentation
 
 ## Core Documents
-- [`ARCHITECTURE.md`](ARCHITECTURE.md)
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — Engine architecture, 15 platform domains, and engineering standards
 - [`CHANGELOG.md`](CHANGELOG.md)
 - [`CONTRIBUTING.md`](CONTRIBUTING.md)
-- [`ROADMAP.md`](ROADMAP.md)
 - [`SECURITY.md`](SECURITY.md)
+- [`roadmap/STATE.md`](roadmap/STATE.md) — Authoritative milestone status tracker (M0–M32)
 
-## Additional Folders
+## Subfolders
 - [`adr/`](adr/)
-- [`security/`](../security/)
 - [`prompts/`](prompts/)
+- [`parity/`](parity/)
+- [`roadmap/`](roadmap/)
