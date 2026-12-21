@@ -18,7 +18,7 @@ Reproduce behaviour and workflows from public documentation. Use OXHUB's own nam
 4. Never claim success without command output. Report failures and gaps plainly. Never skip, weaken or delete a test to make it pass.
 5. Preserve existing data and working behaviour. Use reversible migrations and back up before changing storage.
 6. Work on branches. Do not deploy to production, rotate credentials, delete data or change DNS or firewall rules without my explicit approval.
-7. Keep the existing OXHUB stack (recorded in [ADR-006](docs/adr/ADR-006-oxhub-technology-stack.md) and [OX_ENGINE_AND_OENEXAHUB_ENTERPRISE_SPECIFICATION.md](../../oenexa-architecture/blueprints/OX_ENGINE_AND_OENEXAHUB_ENTERPRISE_SPECIFICATION.md)): Go 1.23+/1.26 microservices (REST/OpenAPI 3.1 + gRPC/Protobuf v3), PostgreSQL 17 (`ox_platform`), Redis 7, Next.js 15 + React 19 + TypeScript frontend, and Docker + Caddy edge (interoperating over APIs with existing Java services where needed).
+7. Keep the existing OXHUB stack (recorded in [ADR-006](../adr/ADR-006-oxhub-technology-stack.md) and [OX_ENGINE_AND_OENEXAHUB_ENTERPRISE_SPECIFICATION.md](../../../oenexa-architecture/blueprints/OX_ENGINE_AND_OENEXAHUB_ENTERPRISE_SPECIFICATION.md)): Go 1.23+/1.26 microservices (REST/OpenAPI 3.1 + gRPC/Protobuf v3), PostgreSQL 17 (`ox_platform`), Redis 7, Next.js 15 + React 19 + TypeScript frontend, and Docker + Caddy edge (interoperating over APIs with existing Java services where needed).
 8. Never print or commit secrets.
 
 ## 3. Phase 0: Reverse engineering (no feature code yet)
